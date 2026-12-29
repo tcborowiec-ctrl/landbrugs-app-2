@@ -1,7 +1,7 @@
 // Nyheder til forsiden. Filen skrives af vaerktoejer/opdater.ps1, så ret den ikke i hånden.
 window.LANDBRUGSDATA = window.LANDBRUGSDATA || {};
 window.LANDBRUGSDATA.nyheder = {
-  hentet: '2026-12-29',
+  hentet: '2026-12-30',
   punkter: [
     {"dato":"2026-12-22 13:24","titel":"Vær opmærksom på angreb af Rodgallenematoden (Meloidogyne chitwoodi.)","url":"https://www.sgav.dk/alle-nyheder/nyheder/2026/dec/vaer-opmaerksom-paa-angreb-af-rodgallenematoden-meloidogyne-chitwoodi","kilde":"Styrelsen for Grøn Arealomlægning og Vandmiljø"},
     {"dato":"2026-12-22 11:23","titel":"Læs de nye regler om konditionalitet for 2027","url":"https://www.sgav.dk/alle-nyheder/nyheder/2026/dec/laes-de-nye-regler-om-konditionalitet-for-2027","kilde":"Styrelsen for Grøn Arealomlægning og Vandmiljø"},
