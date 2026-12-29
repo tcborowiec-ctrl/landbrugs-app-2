@@ -248,6 +248,13 @@ h3 { margin: 0 0 1.25rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--skrift
 .graf-tabel thead th { position: sticky; top: 0; background: var(--hvid); font-weight: 600; }
 .graf-tabel td, .graf-tabel thead th:last-child { text-align: right; }
 
+/* Links til maskiner til salg */
+h4 { margin: 0 0 .5rem; font: 600 1.25rem/1.3 var(--skrift); color: var(--hegn); }
+.salg { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 2rem; margin-bottom: 2.5rem; }
+.salg ul { list-style: none; margin: 0; padding: 0; }
+.salg a { display: inline-block; padding: .55rem 0; text-underline-offset: .2em; }
+.salg a:hover { text-decoration-thickness: 2px; }
+
 .fakta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));

@@ -9,7 +9,7 @@ En hjemmeside, der giver hurtigt indblik i:
 
 Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-menuer.
 
-**Status:** Forside, menu, graf og dropdowns virker. Tallene for korn, såsæd og gødning er rigtige. **Brugte maskiner viser opdigtede testtal**, indtil opgave 2.3 er lavet.
+**Status:** Forside, menu, graf og dropdowns virker. Tallene for korn, såsæd, gødning og maskiner er rigtige. Maskintallene er et prisindeks, ikke brugtpriser. Grøn trepart mangler (opgave 2.4).
 
 ## Teknik
 
@@ -42,14 +42,14 @@ Findes nu:
 | `data/saasaed.js` | Såsædspriser fra Danmarks Statistik, årligt 2020-2025 |
 | `data/goedning-eu.js` | Gødningspriser i EU, månedligt fra januar 2019 |
 | `data/goedning-dk.js` | Dansk prisindeks for gødning, kvartalsvist fra 2020 |
-| `data/testdata.js` | Opdigtede testtal og en beskrivelse af dataformatet |
+| `data/maskiner.js` | Prisindeks for maskiner fra Danmarks Statistik, kvartalsvist fra 2020 |
 | `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
 
 ## Sådan lægger du rigtige tal ind
 
-1. Lav en fil pr. emne. Brug `data/korn.js` som eksempel. Formatet er beskrevet øverst i `data/testdata.js`. Husk kilde og datoer, og udelad `test: true`, så forsvinder advarslen og vandmærket.
-2. Indlæs filen i `index.html` i stedet for testtallene. Rækkefølgen er Chart.js, data, `js/menu.js` og til sidst `js/graf.js`.
-3. Fjern emnets testtal fra `data/testdata.js`. Slet filen, når alle tre emner har rigtige tal, og ret teksten i sidefoden.
+1. Lav en fil pr. emne. Brug `data/korn.js` som eksempel. Formatet er beskrevet øverst i `js/graf.js`. Husk kilde og datoer. Er tallene opdigtede, så skriv `test: true`, så siden viser en advarsel og et vandmærke.
+2. Indlæs filen i `index.html`. Rækkefølgen er Chart.js, data, `js/menu.js` og til sidst `js/graf.js`.
+3. Sæt grafen ind i `index.html` med `<div class="graf" data-graf="korn"></div>`, hvor `korn` er navnet på dine data.
 
 Tallene gemmes som JavaScript-filer, så siden kan åbnes uden en server.
 

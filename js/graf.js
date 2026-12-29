@@ -1,6 +1,23 @@
 // Fælles graf til alle emner.
 // <div class="graf" data-graf="korn"></div> i index.html bliver til dropdowns, nøgletal,
-// graf og tabel med tallene fra window.LANDBRUGSDATA.korn. Formatet står i data/testdata.js.
+// graf og tabel med tallene fra window.LANDBRUGSDATA.korn.
+//
+// Sådan ser data for én graf ud:
+//   window.LANDBRUGSDATA.korn = {
+//     enhed: 'kr. pr. 100 kg',
+//     valgNavn: 'Afgrøde',             // teksten over den første dropdown
+//     kilde: { navn: '...', url: 'https://...' },
+//     offentliggjort: '2026-12-15',    // udelades, hvis kilden ikke oplyser den
+//     hentet: '2026-12-29',
+//     brud: '2025K1',                  // valgfri: første periode med ny metode
+//     note: '...',                     // valgfri tekst om alle tal
+//     test: true,                      // kun til opdigtede tal: viser advarsel og vandmærke
+//     varer: [
+//       { id: 'hvede', navn: 'Hvede', punkter: [['2026-09', 142], ['2026-10', 151]] }   // og evt. note: '...'
+//     ]
+//   };
+// Perioder skrives '2026-10' (måned), '2026K3' (kvartal) eller '2026' (år), ældste først.
+// En manglende værdi skrives null. Så får linjen et hul.
 (function () {
   const PERIODER = [
     { navn: 'Seneste år', aar: 1 },

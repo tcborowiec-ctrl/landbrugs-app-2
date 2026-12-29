@@ -12,7 +12,7 @@
   <script src="data/saasaed.js" defer></script>
   <script src="data/goedning-eu.js" defer></script>
   <script src="data/goedning-dk.js" defer></script>
-  <script src="data/testdata.js" defer></script>
+  <script src="data/maskiner.js" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/graf.js" defer></script>
 </head>
@@ -112,16 +112,37 @@
         <img class="emne-billede" src="billeder/maskiner.svg" alt="">
         <div class="emne-tekst">
           <h2 tabindex="-1">Brugte maskiner</h2>
-          <p class="intro">Se, om priserne på traktorer og redskaber stiger eller falder. Tallene er et prisindeks. De viser ikke, hvad en bestemt brugt maskine koster.</p>
+          <p class="intro">Se, om priserne på traktorer og redskaber stiger eller falder. Tallene er et prisindeks og viser ikke, hvad en bestemt brugt maskine koster. Aktuelle priser finder du via links nederst.</p>
         </div>
       </div>
       <div class="emne-indhold">
-        <!-- Opgave 2.3: grafen bruger testtal, indtil rigtige tal er lagt ind -->
+        <!-- Rigtige tal fra data/maskiner.js -->
+        <h3>Prisudvikling</h3>
         <div class="graf" data-graf="maskiner"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
+        <h3>Se maskiner til salg nu</h3>
+        <div class="salg">
+          <div>
+            <h4>Mascus, annoncer</h4>
+            <ul>
+              <li><a href="https://www.mascus.dk/landbrug/traktorer">Traktorer på Mascus</a></li>
+              <li><a href="https://www.mascus.dk/landbrug/mejetarskere-og-hostmaskiner">Høstmaskiner på Mascus</a></li>
+              <li><a href="https://www.mascus.dk/landbrug/maskiner-til-jordbearbejdning">Jordbearbejdning på Mascus</a></li>
+              <li><a href="https://www.mascus.dk/main-category/landbrug">Alle landbrugsmaskiner på Mascus</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Klaravik, auktioner</h4>
+            <ul>
+              <li><a href="https://www.klaravik.dk/auction/landbrug/traktorer/">Traktorer på Klaravik</a></li>
+              <li><a href="https://www.klaravik.dk/auction/landbrug/mejetaerskere/">Mejetærskere på Klaravik</a></li>
+              <li><a href="https://www.klaravik.dk/auction/landbrug/jordbearbejdning/">Jordbearbejdning på Klaravik</a></li>
+              <li><a href="https://www.klaravik.dk/auction/landbrug/">Alle landbrugsmaskiner på Klaravik</a></li>
+            </ul>
+          </div>
+        </div>
         <dl class="fakta">
-          <div><dt>Du kan vælge</dt><dd>Maskintype</dd></div>
+          <div><dt>Du kan vælge</dt><dd>Maskintype og periode</dd></div>
           <div><dt>Opdateres</dt><dd>Hvert kvartal</dd></div>
-          <div><dt>Kilde</dt><dd><a href="https://www.statistikbanken.dk/lpris22">Danmarks Statistik</a></dd></div>
         </dl>
       </div>
     </section>
@@ -148,7 +169,7 @@
   </main>
 
   <footer class="bund">
-    <p>Siden er under opbygning. Brugte maskiner viser testtal, indtil de rigtige tal er lagt ind.</p>
+    <p>Tallene kommer fra offentlige kilder. Kilden står ved hver graf. Siden er under opbygning, og grøn trepart mangler endnu.</p>
   </footer>
 </body>
 </html>

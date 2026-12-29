@@ -65,9 +65,9 @@ Vi fandt ingen fri kilde med rigtige priser på brugte maskiner i Danmark.
 - **Mascus: må ikke bruges.** Vilkårene forbyder automatisk indsamling og nævner direkte brug af annoncedata i prisværktøjer og dashboards. Se https://www.mascus.com/general-terms
 - **Klaravik: uafklaret.** Købsvilkårene nævner ikke genbrug af priser. Det er ikke en tilladelse, så spørg dem først (info@klaravik.dk).
 - **Maskinbladet: ikke undersøgt.** Siden afviste vores automatiske opslag.
-- **Danmarks Statistik, LPRIS22: må bruges.** Prisindeks pr. kvartal: 0615 traktorer, 0580 markmaskiner, 0590 høstmaskiner. Det viser prisudvikling, ikke hvad en bestemt maskine koster, og må ikke kaldes brugtpriser.
+- **Danmarks Statistik, LPRIS22: må bruges.** Prisindeks pr. kvartal: 0615 traktorer, 0580 markmaskiner, 0585 jordbehandling, 0590 høstmaskiner. Metodeskiftet i 2025 gælder kun gødning, ikke maskiner. Traktorer står til 132 i 2. kvartal 2025 mod 119 og 120 i kvartalerne omkring. Tallet er vist uændret med en note. Det viser prisudvikling, ikke hvad en bestemt maskine koster, og må ikke kaldes brugtpriser.
 
-**Beslutning (ejeren, 29. december 2026):** Vis indekset som graf, og link til Mascus og Klaravik.
+**Beslutning (ejeren, 29. december 2026):** Vis indekset som graf, og link til Mascus og Klaravik. Det er lavet i opgave 2.3.
 
 Fravalgt indtil videre: at spørge Klaravik om lov til at vise auktionspriser, og at ejeren selv indtaster priser.
 
