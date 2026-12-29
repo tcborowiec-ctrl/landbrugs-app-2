@@ -9,7 +9,7 @@ En hjemmeside, der giver hurtigt indblik i:
 
 Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-menuer.
 
-**Status:** Projektet er sat op, men der er ikke skrevet kode endnu.
+**Status:** Forsiden, menuen og designet er klar. Grafer og tal mangler endnu.
 
 ## Teknik
 
@@ -19,7 +19,7 @@ Alt på siden kan ses af dem, der åbner den. Læg derfor aldrig nøgler eller a
 
 ## Sådan starter du projektet
 
-Der er ikke noget at starte endnu. Når forsiden er lavet, åbner du `index.html` i en browser.
+Dobbeltklik på `index.html`. Siden åbner i din browser og kræver ingen installation.
 
 ## Mapper og filer
 
@@ -34,16 +34,16 @@ Findes nu:
 | `DATAKILDER.md` | Hvor tallene kommer fra, og hvordan de må bruges |
 | `AI-opsaetning.md` | Den oprindelige startprompt. Reglerne i `AGENTS.md` er de gældende |
 | `.gitignore` | Filer, der ikke må komme på GitHub |
+| `index.html` | Hele siden: forside og de fire emner |
+| `css/style.css` | Farver, skrift og layout |
+| `js/menu.js` | Dropdown-menuen, og hvilket emne der vises |
+| `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
 
 Planlagt:
 
 | Sti | Indhold |
 |-----|---------|
-| `index.html` | Forsiden |
-| `css/` | Udseende |
-| `js/` | Grafer og dropdown-menuer |
 | `data/` | Priser og tal, gemt som JavaScript-filer, så siden kan åbnes uden en server |
-| `billeder/` | Billeder |
 
 ## Samarbejde
 

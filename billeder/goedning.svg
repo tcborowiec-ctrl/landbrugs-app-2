@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <g id="spire">
+      <path d="M0 0 V-70" stroke="#8DB33A" stroke-width="8" stroke-linecap="round"/>
+      <path d="M0 -38 Q-50 -44 -56 -88 Q-8 -84 0 -38Z" fill="#8DB33A"/>
+      <path d="M0 -54 Q46 -58 54 -104 Q6 -100 0 -54Z" fill="#A9CF52"/>
+    </g>
+    <pattern id="korn" width="92" height="62" patternUnits="userSpaceOnUse">
+      <g fill="#F6F1E6"><circle cx="16" cy="16" r="7"/><circle cx="62" cy="44" r="7"/></g>
+      <g fill="#E79A6B"><circle cx="48" cy="12" r="5"/><circle cx="24" cy="48" r="5"/></g>
+      <circle cx="82" cy="20" r="5" fill="#9CC7D4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="#D9C3AE"/>
+  <path d="M0 210 Q200 190 400 210 T800 210 V400 H0Z" fill="#6B4430"/>
+  <path d="M0 262 Q200 242 400 262 T800 262 V400 H0Z" fill="#54321F"/>
+  <path d="M0 286 Q200 266 400 286 T800 286 V400 H0Z" fill="url(#korn)"/>
+  <use xlink:href="#spire" transform="translate(90 206)"/>
+  <use xlink:href="#spire" transform="translate(245 200) scale(1.25)"/>
+  <use xlink:href="#spire" transform="translate(400 212)"/>
+  <use xlink:href="#spire" transform="translate(555 218) scale(1.25)"/>
+  <use xlink:href="#spire" transform="translate(710 214)"/>
+</svg>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landbrugs app 2</title>
+  <meta name="description" content="Priser på korn, gødning og maskiner samt tal for grøn trepart.">
+  <meta name="theme-color" content="#12372A">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="spring-over" href="#indhold">Spring til indhold</a>
+
+  <header class="top">
+    <a class="navn" href="#forside">Landbrugs app 2</a>
+    <nav class="menu" aria-label="Emner">
+      <button class="menu-knap" type="button" aria-expanded="false" aria-controls="menu-liste">Vælg emne</button>
+      <ul class="menu-liste" id="menu-liste">
+        <li><a href="#korn"><span class="prik korn"></span>Korn</a></li>
+        <li><a href="#goedning"><span class="prik goedning"></span>Gødning</a></li>
+        <li><a href="#maskiner"><span class="prik maskiner"></span>Brugte maskiner</a></li>
+        <li><a href="#trepart"><span class="prik trepart"></span>Grøn trepart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="indhold" tabindex="-1">
+
+    <section class="side" id="forside" data-titel="">
+      <div class="hero">
+        <div class="hero-tekst">
+          <h1 tabindex="-1">Landbrugets priser, samlet ét sted</h1>
+          <p>Få hurtigt overblik over korn, gødning, maskiner og grøn trepart.</p>
+        </div>
+        <img class="hero-billede" src="billeder/landskab.svg" alt="">
+      </div>
+
+      <div class="marker">
+        <a class="mark korn" href="#korn">
+          <img src="billeder/korn.svg" alt="">
+          <span class="mark-tekst"><strong>Korn</strong><span>Priser på hvede, byg, rug, havre og raps</span></span>
+        </a>
+        <a class="mark goedning" href="#goedning">
+          <img src="billeder/goedning.svg" alt="">
+          <span class="mark-tekst"><strong>Gødning</strong><span>Priser på kvælstof, fosfor og kalium</span></span>
+        </a>
+        <a class="mark maskiner" href="#maskiner">
+          <img src="billeder/maskiner.svg" alt="">
+          <span class="mark-tekst"><strong>Brugte maskiner</strong><span>Prisudvikling for traktorer og redskaber</span></span>
+        </a>
+        <a class="mark trepart" href="#trepart">
+          <img src="billeder/trepart.svg" alt="">
+          <span class="mark-tekst"><strong>Grøn trepart</strong><span>Aftalen, datoerne og hvor langt vi er</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="side emne korn" id="korn" data-titel="Korn">
+      <div class="emne-top">
+        <img class="emne-billede" src="billeder/korn.svg" alt="">
+        <div class="emne-tekst">
+          <h2 tabindex="-1">Korn</h2>
+          <p class="intro">Se, hvad landmænd får for deres korn, måned for måned siden 2005.</p>
+        </div>
+      </div>
+      <div class="emne-indhold">
+        <!-- Opgave 2.1: graf og dropdown skal ind i denne boks -->
+        <div class="graf-plads"><p>Her kommer grafen med kornpriser. Den er ikke bygget endnu.</p></div>
+        <dl class="fakta">
+          <div><dt>Du kan vælge</dt><dd>Kornsort og periode</dd></div>
+          <div><dt>Opdateres</dt><dd>Hver måned</dd></div>
+          <div><dt>Kilde</dt><dd><a href="https://www.statistikbanken.dk/lpris10">Danmarks Statistik</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="side emne goedning" id="goedning" data-titel="Gødning">
+      <div class="emne-top">
+        <img class="emne-billede" src="billeder/goedning.svg" alt="">
+        <div class="emne-tekst">
+          <h2 tabindex="-1">Gødning</h2>
+          <p class="intro">Følg gødningspriserne i EU og prisudviklingen i Danmark.</p>
+        </div>
+      </div>
+      <div class="emne-indhold">
+        <!-- Opgave 2.2: graf og dropdown skal ind i denne boks -->
+        <div class="graf-plads"><p>Her kommer grafen med gødningspriser. Den er ikke bygget endnu.</p></div>
+        <dl class="fakta">
+          <div><dt>Du kan vælge</dt><dd>Gødningstype</dd></div>
+          <div><dt>Opdateres</dt><dd>EU hver måned, Danmark hvert kvartal</dd></div>
+          <div><dt>Kilde</dt><dd><a href="https://agridata.ec.europa.eu/">Europa-Kommissionen</a> og <a href="https://www.statistikbanken.dk/lpris22">Danmarks Statistik</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="side emne maskiner" id="maskiner" data-titel="Brugte maskiner">
+      <div class="emne-top">
+        <img class="emne-billede" src="billeder/maskiner.svg" alt="">
+        <div class="emne-tekst">
+          <h2 tabindex="-1">Brugte maskiner</h2>
+          <p class="intro">Se, om priserne på traktorer og redskaber stiger eller falder. Tallene er et prisindeks. De viser ikke, hvad en bestemt brugt maskine koster.</p>
+        </div>
+      </div>
+      <div class="emne-indhold">
+        <!-- Opgave 2.3: graf, dropdown og links skal ind i denne boks -->
+        <div class="graf-plads"><p>Her kommer grafen med prisindekset. Den er ikke bygget endnu.</p></div>
+        <dl class="fakta">
+          <div><dt>Du kan vælge</dt><dd>Maskintype</dd></div>
+          <div><dt>Opdateres</dt><dd>Hvert kvartal</dd></div>
+          <div><dt>Kilde</dt><dd><a href="https://www.statistikbanken.dk/lpris22">Danmarks Statistik</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="side emne trepart" id="trepart" data-titel="Grøn trepart">
+      <div class="emne-top">
+        <img class="emne-billede" src="billeder/trepart.svg" alt="">
+        <div class="emne-tekst">
+          <h2 tabindex="-1">Grøn trepart</h2>
+          <p class="intro">Forstå aftalen om mere skov, renere vand og en CO2e-afgift på husdyr.</p>
+        </div>
+      </div>
+      <div class="emne-indhold">
+        <!-- Opgave 2.4: forklaring, datoer og tal skal ind i denne boks -->
+        <div class="graf-plads"><p>Her kommer datoer og tal for aftalen. De er ikke lagt ind endnu.</p></div>
+        <dl class="fakta">
+          <div><dt>Du kan se</dt><dd>Aftalen, vigtige datoer og status</dd></div>
+          <div><dt>Opdateres</dt><dd>Når der er nyt</dd></div>
+          <div><dt>Kilde</dt><dd><a href="https://mgtp.dk/groent-danmark/om-den-groenne-trepart">Ministeriet for Grøn Trepart</a> og <a href="https://mars.sgav.dk/">MARS</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bund">
+    <p>Tallene kommer fra offentlige kilder. Kilden står ved hvert emne.</p>
+  </footer>
+</body>
+</html>

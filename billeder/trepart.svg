@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <g id="gran"><path d="M-6 0 H6 V26 H-6Z" fill="#54321F"/><path d="M0 -120 L34 -62 H18 L46 -28 H26 L56 4 H-56 L-26 -28 H-46 L-18 -62 H-34Z" fill="#1D5637"/></g>
+    <g id="loev"><path d="M-6 -20 H6 V26 H-6Z" fill="#54321F"/><circle cx="0" cy="-58" r="44" fill="#4C9A5E"/><circle cx="-26" cy="-34" r="28" fill="#4C9A5E"/><circle cx="26" cy="-34" r="28" fill="#4C9A5E"/></g>
+  </defs>
+  <rect width="800" height="400" fill="#CFE6DC"/>
+  <path d="M0 190 Q220 130 460 180 T800 160 V400 H0Z" fill="#8DB33A"/>
+  <use xlink:href="#gran" transform="translate(60 176) scale(.8)"/><use xlink:href="#loev" transform="translate(142 172) scale(.9)"/>
+  <use xlink:href="#gran" transform="translate(222 176)"/><use xlink:href="#gran" transform="translate(308 180) scale(.8)"/>
+  <use xlink:href="#loev" transform="translate(392 190)"/><use xlink:href="#gran" transform="translate(486 188) scale(1.05)"/>
+  <use xlink:href="#loev" transform="translate(576 184) scale(.85)"/><use xlink:href="#gran" transform="translate(656 180)"/>
+  <use xlink:href="#loev" transform="translate(746 178)"/>
+  <!-- Vådområde -->
+  <path d="M0 268 Q180 226 420 262 T800 246 V400 H0Z" fill="#2E86A0"/>
+  <g fill="none" stroke="#8CC8D8" stroke-width="6" stroke-linecap="round">
+    <path d="M90 306 H190 M250 336 H390 M470 300 H560 M610 342 H720 M120 368 H220 M450 374 H540"/>
+  </g>
+  <g stroke="#1D5637" stroke-width="6" stroke-linecap="round">
+    <path d="M30 400 V312 M52 400 V328 M72 400 V304 M728 400 V300 M750 400 V322 M772 400 V296"/>
+  </g>
+  <g stroke="#54321F" stroke-width="13" stroke-linecap="round">
+    <path d="M30 312 V290 M72 304 V282 M728 300 V278 M772 296 V274"/>
+  </g>
+</svg>

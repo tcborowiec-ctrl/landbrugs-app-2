@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice">
+  <rect width="800" height="400" fill="#BFDDE6"/>
+  <path d="M0 270 Q240 220 480 262 T800 250 V400 H0Z" fill="#8DB33A"/>
+  <path d="M0 338 H800 V400 H0Z" fill="#54321F"/>
+  <path d="M0 356 H800 M0 378 H800" stroke="#6B4430" stroke-width="6"/>
+  <!-- Traktor -->
+  <g transform="translate(210 62)">
+    <path d="M92 132 V24 H206 L236 132Z" fill="#EAF6FA"/>
+    <path d="M92 24 V140 M206 24 L238 140 M150 24 V132" stroke="#8E261C" stroke-width="10" fill="none"/>
+    <path d="M78 10 H222 Q228 10 228 18 V30 H78Z" fill="#8E261C"/>
+    <path d="M40 128 H372 Q398 128 398 156 V214 H40Z" fill="#D6402F"/>
+    <path d="M262 146 H352 M262 164 H352 M262 182 H352" stroke="#8E261C" stroke-width="7" stroke-linecap="round"/>
+    <rect x="386" y="150" width="14" height="24" rx="4" fill="#FFE873"/>
+    <path d="M300 128 V48 Q300 40 308 40 H318 V128Z" fill="#23302B"/>
+    <path d="M20 150 Q50 92 130 92 Q196 96 214 160 L196 166 Q180 112 126 112 Q66 112 40 158Z" fill="#B3372B"/>
+    <circle cx="116" cy="200" r="86" fill="#23302B"/><circle cx="116" cy="200" r="76" fill="none" stroke="#3E4F48" stroke-width="10" stroke-dasharray="16 12"/>
+    <circle cx="116" cy="200" r="44" fill="#F2C500"/><circle cx="116" cy="200" r="13" fill="#23302B"/>
+    <circle cx="344" cy="230" r="56" fill="#23302B"/><circle cx="344" cy="230" r="47" fill="none" stroke="#3E4F48" stroke-width="8" stroke-dasharray="12 9"/>
+    <circle cx="344" cy="230" r="27" fill="#F2C500"/><circle cx="344" cy="230" r="9" fill="#23302B"/>
+  </g>
+</svg>

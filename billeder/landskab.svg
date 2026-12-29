@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice">
+  <!-- Fjerne bakker -->
+  <path d="M0 190 Q260 110 560 170 T1100 150 T1600 180 V460 H0Z" fill="#7FA98F"/>
+  <!-- Vindmøller -->
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round">
+    <g id="moelle">
+      <path d="M1178 156 L1181 40 L1185 40 L1188 156Z" stroke="none"/>
+      <g stroke-width="5"><path d="M1183 40 L1183 -14"/><path d="M1183 40 L1230 67"/><path d="M1183 40 L1136 67"/></g>
+      <circle cx="1183" cy="40" r="5" stroke="none"/>
+    </g>
+    <use href="#moelle" transform="translate(406 48) scale(.72)"/>
+    <use href="#moelle" transform="translate(-60 98) scale(.6)"/>
+  </g>
+  <!-- Mellemste marker -->
+  <path d="M0 240 Q340 160 760 226 T1600 214 V460 H0Z" fill="#2F7A4B"/>
+  <path d="M0 240 Q340 160 760 226 L560 460 H0Z" fill="#F2C500"/>
+  <path d="M1080 243 Q1340 262 1600 214 V460 H1250Z" fill="#8DB33A"/>
+  <!-- Gård -->
+  <g>
+    <path d="M880 226 V176 L925 146 L970 176 V230Z" fill="#B3372B"/>
+    <path d="M870 180 L925 142 L980 180" fill="none" stroke="#12372A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M909 229 V194 H941 V230Z" fill="#FFFFFF"/>
+    <path d="M909 194 L941 230 M941 194 L909 230" stroke="#B3372B" stroke-width="3"/>
+    <path d="M984 232 V160 Q1003 138 1022 160 V235Z" fill="#DCE5E6"/>
+    <path d="M984 178 H1022 M984 198 H1022" stroke="#A9B9BB" stroke-width="3"/>
+    <circle cx="840" cy="206" r="26" fill="#1D5637"/><circle cx="1056" cy="212" r="24" fill="#1D5637"/><circle cx="1086" cy="220" r="18" fill="#1D5637"/>
+  </g>
+  <!-- Forreste mark med rækker -->
+  <path d="M0 350 Q420 250 900 318 T1600 300 V460 H0Z" fill="#12372A"/>
+  <g fill="none" stroke="#2F7A4B" stroke-width="7">
+    <path d="M0 384 Q420 284 900 352 T1600 334"/>
+    <path d="M0 418 Q420 318 900 386 T1600 368"/>
+    <path d="M0 452 Q420 352 900 420 T1600 402"/>
+    <path d="M0 486 Q420 386 900 454 T1600 436"/>
+  </g>
+  <!-- Traktor -->
+  <g transform="translate(560 192) scale(.62)">
+    <path d="M96 70 V10 H172 L190 70Z" fill="#BFE0EA"/>
+    <path d="M88 4 H180 V14 H88Z" fill="#8E261C"/>
+    <path d="M96 10 V80 M172 10 L192 80" stroke="#8E261C" stroke-width="8"/>
+    <path d="M60 74 H300 Q312 74 312 90 V130 H60Z" fill="#D6402F"/>
+    <path d="M250 74 V30 H260 V74Z" fill="#23302B"/>
+    <circle cx="106" cy="128" r="54" fill="#23302B"/><circle cx="106" cy="128" r="25" fill="#F2C500"/>
+    <circle cx="276" cy="146" r="36" fill="#23302B"/><circle cx="276" cy="146" r="16" fill="#F2C500"/>
+  </g>
+</svg>
