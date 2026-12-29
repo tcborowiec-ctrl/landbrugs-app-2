@@ -163,8 +163,19 @@ h1 {
 .husk .frist-forbehold { max-width: 46rem; }
 @media (min-width: 700px) { .frist { grid-template-columns: 15rem 1fr; } }
 
-/* Emnerne ligger som marker, delt af læhegn */
-.marker {
+.nyhedsliste { list-style: none; margin: .75rem 0 1.25rem; padding: 0; }
+.nyhed { display: grid; gap: .15rem 2rem; padding: .85rem 0; border-bottom: 1px solid rgb(20 36 29 / .18); }
+.nyhed[hidden] { display: none; }
+.nyhed h3 { margin: 0; font-size: 1.1875rem; line-height: 1.35; }
+.nyhed-tid { font: 600 1.0625rem/1.5 var(--skrift); color: var(--hegn); }
+.ny .nyhed-tid { justify-self: start; padding: 0 .6rem; border-radius: 6px; background: var(--raps); color: var(--blaek); }
+.nyhed-kilde, .husk .nyhed-hentet { margin-top: .2rem; font-size: .9375rem; }
+.husk .nyhed-hentet { margin-top: 1rem; max-width: 46rem; }
+.husk .nyhed-mere { margin-top: .5rem; }
+.nyheder + .husk { padding-top: 0; }
+@media (min-width: 700px) { .nyhed { grid-template-columns: 15rem 1fr; } }
+
+/* Emnerne ligger som marker, delt af læhegn */.marker {
   display: grid;
   gap: 8px;
   padding: 0 0 8px;

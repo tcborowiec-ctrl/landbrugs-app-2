@@ -11,7 +11,7 @@ Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-m
 
 **Se siden:** https://tcborowiec-ctrl.github.io/landbrugs-app-2/
 
-**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Tallene opdateres med et dobbeltklik, se "Opdater tallene".
+**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Tal og nyheder hentes automatisk hver morgen, se "Opdater tallene".
 
 ## Teknik
 
@@ -42,6 +42,8 @@ Findes nu:
 | `js/graf.js` | Fælles graf med dropdowns, nøgletal og tabel til alle emner |
 | `js/tilbud.js` | Felt til egne tilbud på korn og NPK. Gemmes kun i brugerens browser |
 | `js/frister.js` | Huskelisten på forsiden |
+| `js/nyheder.js` | Nyhederne på forsiden |
+| `data/nyheder.js` | Overskrifter, dato og link. Skrives af scriptet, ret den ikke i hånden |
 | `data/frister.js` | Frister og forbud til huskelisten, med kilde til hver |
 | `data/korn-gaard.js` | Salgspris på korn og raps ab gård fra Danmarks Statistik, månedligt fra januar 2025 |
 | `data/korn.js` | Kornpriser fra Danmarks Statistik, januar 2005 til oktober 2026 |
@@ -50,18 +52,27 @@ Findes nu:
 | `data/goedning-dk.js` | Dansk prisindeks for gødning, kvartalsvist fra 2020 |
 | `data/maskiner.js` | Prisindeks for maskiner fra Danmarks Statistik, kvartalsvist fra 2020 |
 | `data/trepart.js` | Antal projekter i grøn trepart fra MARS. Mål, hektar og datoer står direkte i `index.html` |
-| `Opdater tal.cmd` | Dobbeltklik for at hente nye tal |
+| `.github/workflows/daglig-opdatering.yml` | Kører scriptet på GitHub hver morgen |
+| `Opdater tal.cmd` | Dobbeltklik for at hente nye tal på din egen pc |
 | `vaerktoejer/opdater.ps1` | Scriptet, som henter og kontrollerer tallene |
 | `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
 
 ## Opdater tallene
+
+GitHub henter nye tal og nyheder hver morgen omkring kl. 5-6 og lægger dem på siden. Din pc behøver ikke være tændt. Mange af tallene kommer kun én gang om måneden eller sjældnere, så de ændrer sig ikke hver dag.
+
+Vil du starte den selv: Åbn projektet på GitHub, vælg fanen Actions, "Daglig opdatering" og "Run workflow". Et rødt kryds betyder, at mindst én kilde ikke kunne hentes. De gamle tal fra den kilde bliver så stående, og resten opdateres stadig.
+
+### På din egen pc
+
+Det er kun nødvendigt, hvis den automatiske opdatering er i stykker.
 
 1. Dobbeltklik på `Opdater tal.cmd`. Den kræver internet og tager normalt under et minut.
 2. Læs, hvad der står i vinduet. Grønt betyder, at tallene er hentet og kontrolleret. Rødt betyder, at de gamle tal er beholdt.
 3. Åbn siden, eller tryk F5.
 4. Bed en AI-model om at "gemme de nye tal på GitHub". Startfilen gemmer kun på din egen pc. Når tallene er på GitHub, kommer de på hjemmesiden efter et par minutter.
 
-Gør det fx én gang om måneden. Kornpriser og EU's gødningspriser kommer hver måned, de danske indeks for gødning og maskiner hvert kvartal, og såsæd i april.
+Kornpriser og EU's gødningspriser kommer hver måned, de danske indeks for gødning og maskiner hvert kvartal, og såsæd i april.
 
 Det her skal rettes i hånden, fordi det ikke er tal fra en database:
 
@@ -70,7 +81,7 @@ Det her skal rettes i hånden, fordi det ikke er tal fra en database:
 - links til Maskinbladet, Mascus og Klaravik
 - traktorsøgningen (mærker, pris og årgang står i linkene i `index.html`)
 
-Til AI-modeller: Scriptet er `vaerktoejer/opdater.ps1`. En ny vare skal tilføjes både i datafilen og i scriptets liste med koder. Test på en kopi med `-Rod <mappe>`.
+Til AI-modeller: Scriptet er `vaerktoejer/opdater.ps1`. En ny vare skal tilføjes både i datafilen og i scriptets liste med koder. Test på en kopi med `-Rod <mappe>`. Den daglige kørsel pusher til main, så hent altid ændringer med `git pull --ff-only`, før du starter. Ordene, der udvælger nyheder, står i trinnet "Nyheder".
 
 ## Dine egne tilbud
 

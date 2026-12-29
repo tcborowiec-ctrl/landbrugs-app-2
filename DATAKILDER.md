@@ -119,9 +119,11 @@ Billeder: brug egne billeder eller billeder med fri licens. Tag dem ikke fra ann
 
 ## Nyheder (opgave 4.3)
 
-- **sgav.dk:** https://www.sgav.dk/alle-nyheder har dato, emne ("Landbrug") og link. Vi fandt intet RSS-feed. `robots.txt` tillader adgang.
+- **sgav.dk:** https://www.sgav.dk/alle-nyheder har dato, emne ("Landbrug") og link. RSS-feedet er https://www.sgav.dk/handlers/DynamicRss.ashx. Det har alle slags sider med, så vi tager kun links under `/alle-nyheder/nyheder/`. `robots.txt` tillader adgang.
+- **Ministeriernes pressemeddelelser:** RSS fra Via Ritzau, `https://via.ritzau.dk/rss/releases/latest?publisherId=` med 13562216 (Natur og Dyrevelfærd) og 13560422 (Miljø). Numrene kan ændre sig, når ministerier skifter navn.
+- Vi viser kun overskrift, dato, kilde og link. Nyhederne udvælges efter ord om markbrug i `opdater.ps1`, så en vigtig nyhed kan mangle.
 - **LandbrugsAvisen: må ikke bruges.** De accepterer ikke gentagen brug af dybe links. Se https://landbrugsavisen.dk/ophavsret
-- **Maskinbladet:** har et RSS-feed på https://www.maskinbladet.dk/rss. Vilkår for genbrug er ikke fundet.
+- **Maskinbladet:** har et RSS-feed på https://www.maskinbladet.dk/rss. Vilkår for genbrug er ikke fundet, så vi linker kun til forsiden. Det samme gør vi med Effektivt Landbrug.
 
 ## Sådan angiver vi kilden
 

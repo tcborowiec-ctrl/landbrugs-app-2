@@ -10,7 +10,9 @@ param(
   [string]$Rod = (Split-Path -Parent $PSScriptRoot),
   [string]$DstApi = 'https://api.statbank.dk/v1',
   [string]$EuApi = 'https://api.tech.ec.europa.eu/agrifood/api',
-  [string]$MarsApi = 'https://mars.sgav.dk/api/status'
+  [string]$MarsApi = 'https://mars.sgav.dk/api/status',
+  [string]$SgavFeed = 'https://www.sgav.dk/handlers/DynamicRss.ashx',
+  [string]$RitzauFeed = 'https://via.ritzau.dk/rss/releases/latest?publisherId='
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -21,7 +23,9 @@ Add-Type -AssemblyName System.Web.Extensions
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $dansk = [Globalization.CultureInfo]::GetCultureInfo('da-DK')
 $utf8 = New-Object Text.UTF8Encoding $false
-$nu = Get-Date
+# Dansk tid, også når scriptet kører på GitHub
+$dkTid = [TimeZoneInfo]::FindSystemTimeZoneById('Romance Standard Time')
+$nu = [TimeZoneInfo]::ConvertTimeFromUtc([DateTime]::UtcNow, $dkTid)
 $idag = $nu.ToString('yyyy-MM-dd', $inv)
 $script:fejl = @()
 $script:tjek = @()
@@ -270,6 +274,66 @@ Invoke-Trin 'Grøn trepart' {
   $svar = Update-Datafil 'data/trepart.js' $punkter $null $note
   Save-Fil 'index.html' $side
   $svar
+}
+
+# Overskrift, dato og link fra myndighedernes egne feeds. Selve artiklerne kopieres ikke.
+Invoke-Trin 'Nyheder' {
+  $kilder = @(
+    @{ navn = 'Styrelsen for Grøn Arealomlægning og Vandmiljø'; feed = $SgavFeed; link = '^https://www\.sgav\.dk/alle-nyheder/nyheder/\d{4}/[^/]+/[^/]+$' }
+    @{ navn = 'Ministeriet for Natur og Dyrevelfærd'; feed = "${RitzauFeed}13562216"; link = '^https://via\.ritzau\.dk/pressemeddelelse/\d+/' }
+    @{ navn = 'Miljøministeriet'; feed = "${RitzauFeed}13560422"; link = '^https://via\.ritzau\.dk/pressemeddelelse/\d+/' }
+  )
+  # Kun nyheder om markbrug kommer med. Ret ordene her, hvis noget mangler eller fylder for meget.
+  $med = 'landbrug|landmænd|landmand|\bmarker(ne)?\b|markregulering|markkort|markplan|gødning|gødsk|kvælstof|fosfor|udledningsgræns|afgrøde|\bkorn|\braps|såsæd|skadegører|plantebeskyt|sprøjte|pesticid|konditionalitet|grundbetaling|bio-ordning|trepart|lavbund|minivådområde'
+  $ikke = '\bulv|\bjagt|vildt|fisker|skoleordning|\bmink|folkekirk|kommuner søge'
+  $maxDage = 90; $maxAntal = 12
+
+  $fil = 'data/nyheder.js'
+  $gamle = @([regex]::Matches((Get-Fil $fil), '(?m)^    (\{.*\}),?$') | ForEach-Object { $_.Groups[1].Value | ConvertFrom-Json })
+  $alle = @(); $ok = 0; $sprunget = @()
+  foreach ($k in $kilder) {
+    try {
+      $xml = New-Object Xml.XmlDocument
+      $xml.XmlResolver = $null
+      $xml.LoadXml((Get-Svar $k.feed))
+      $poster = @($xml.SelectNodes('/rss/channel/item') | Where-Object { $_.SelectSingleNode('link').InnerText -match $k.link })
+      if (-not $poster.Count) { throw 'Feedet har ingen nyheder. Måske er adressen eller formatet ændret.' }
+      $fundet = @(foreach ($p in $poster) {
+        $titel = ($p.SelectSingleNode('title').InnerText -replace '\s+', ' ').Trim()
+        $tekst = "$titel $($p.SelectSingleNode('description').InnerText)"
+        if (-not $titel -or $tekst -notmatch $med -or $tekst -match $ikke) { continue }
+        $tid = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::Parse($p.SelectSingleNode('pubDate').InnerText, $inv), $dkTid)
+        [pscustomobject]@{ dato = $tid.ToString('yyyy-MM-dd HH:mm', $inv); titel = $titel; url = $p.SelectSingleNode('link').InnerText; kilde = $k.navn }
+      })
+      $alle += $fundet; $ok++
+    }
+    catch {
+      # Én kilde nede må ikke stoppe de andre. Dens gamle nyheder bliver stående.
+      $alle += @($gamle | Where-Object { $_.kilde -eq $k.navn })
+      $sprunget += "Nyheder fra $($k.navn): $($_.Exception.Message)"
+    }
+  }
+  if (-not $ok) { throw ($sprunget -join ' ') }
+  $script:fejl += $sprunget
+
+  $fra = $nu.AddDays(-$maxDage).ToString('yyyy-MM-dd', $inv); $til = $nu.ToString('yyyy-MM-dd HH:mm', $inv)
+  $valgt = @($alle | Where-Object { $_.dato -ge $fra -and $_.dato -le $til } | Sort-Object dato -Descending |
+    Group-Object titel | ForEach-Object { $_.Group[0] } | Sort-Object dato -Descending | Select-Object -First $maxAntal)
+  $kendte = @($gamle | ForEach-Object { $_.url })
+  $antalNye = @($valgt | Where-Object { $kendte -notcontains $_.url }).Count
+  $linjer = @($valgt | ForEach-Object { '    ' + ($_ | Select-Object dato, titel, url, kilde | ConvertTo-Json -Compress) }) -join ",`n"
+  Save-Fil $fil (@(
+    '// Nyheder til forsiden. Filen skrives af vaerktoejer/opdater.ps1, så ret den ikke i hånden.'
+    'window.LANDBRUGSDATA = window.LANDBRUGSDATA || {};'
+    'window.LANDBRUGSDATA.nyheder = {'
+    "  hentet: '$idag',"
+    '  punkter: ['
+    $linjer
+    '  ]'
+    '};'
+    ''
+  ) -join "`n")
+  "nye: $antalNye, vist i alt: $($valgt.Count), kilder: $ok af $($kilder.Count)"
 }
 
 # ---------- Resultat ----------

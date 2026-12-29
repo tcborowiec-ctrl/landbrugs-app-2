@@ -1,0 +1,68 @@
+# Henter nye tal og nyheder hver morgen og lægger dem på hjemmesiden.
+# Start den selv: GitHub, fanen Actions, "Daglig opdatering", "Run workflow".
+name: Daglig opdatering
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # 4.17 UTC: kl. 5.17 om vinteren og 6.17 om sommeren. GitHub kan være forsinket.
+  workflow_dispatch:
+
+permissions:
+  contents: write # gemme de nye tal
+  pages: write    # bede om at få siden udgivet
+
+concurrency:
+  group: daglig-opdatering
+
+jobs:
+  opdater:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      # Fejler en kilde, gemmes de andre tal stadig. Sidste trin viser så fejlen.
+      - name: Hent nye tal og nyheder
+        id: hent
+        continue-on-error: true
+        run: ./vaerktoejer/opdater.ps1
+
+      - name: Gem det, der er ændret
+        id: gem
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data index.html
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Host 'Intet nyt.'; exit 0 }
+          git commit -m '4.6: Daglig opdatering af tal og nyheder'
+          if ($LASTEXITCODE) { exit 1 }
+          git push origin HEAD:main
+          if ($LASTEXITCODE) {
+            # En anden har pushet imens
+            git pull --rebase origin main
+            if ($LASTEXITCODE) { exit 1 }
+            git push origin HEAD:main
+            if ($LASTEXITCODE) { exit 1 }
+          }
+          Add-Content -Path $env:GITHUB_OUTPUT -Value 'aendret=ja' -Encoding utf8
+
+      # Et push herfra udgiver ikke siden af sig selv
+      - name: Udgiv siden
+        if: steps.gem.outputs.aendret == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/$env:GITHUB_REPOSITORY/pages/builds"
+          exit $LASTEXITCODE
+
+      - name: Vis, om en kilde fejlede
+        if: steps.hent.outcome == 'failure'
+        run: |
+          Write-Host 'Mindst en kilde kunne ikke hentes. Se trinnet "Hent nye tal og nyheder".'
+          exit 1
