@@ -24,6 +24,8 @@ Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet ri
 - Enhed: kr. pr. 100 kg. Brug `ENHED` = `320` (løbende priser).
 - Koder i `PRODUKT`: 1000 hvede, 1005 rug, 1010 byg, 1011 maltbyg, 1015 havre, 1020 triticale, 1025 raps.
 - Eksempel, oktober 2026: hvede 151, byg 146, raps 378.
+- Pas på: `..` betyder, at tallet mangler. Maltbyg står som 0 i 2005-2021, men det betyder også "intet tal". Rigtige tal for maltbyg starter i januar 2025. Triticale mangler i mange måneder efter 2021.
+- De seneste måneder er foreløbige. Hent derfor hele serien igen ved hver opdatering, ikke kun den nyeste måned.
 - Ekstra: KAPIT1 har kapitelstakster for byg og hvede pr. landsdel, årligt fra 1985.
 
 ### EU, ugepriser (supplement)

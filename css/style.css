@@ -236,6 +236,7 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.05; }
 .graf-ramme { position: relative; height: clamp(260px, 34vw, 400px); }
 .graf-ramme.tom { display: grid; place-items: center; height: auto; }
 .graf-besked { padding: 2rem 1rem; background: var(--himmel); text-align: center; }
+.graf .graf-note { max-width: 46rem; margin-top: 1rem; font-size: .9375rem; }
 .graf-tabel { margin-top: 1rem; }
 .graf-tabel summary { display: inline-block; padding: .6rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .graf-tabelramme { max-width: 34rem; max-height: 22rem; overflow: auto; }

@@ -6,6 +6,7 @@
     { navn: 'Seneste år', aar: 1 },
     { navn: 'Seneste 3 år', aar: 3 },
     { navn: 'Seneste 5 år', aar: 5 },
+    { navn: 'Seneste 10 år', aar: 10 },
     { navn: 'Alle år', aar: null }
   ];
   const STANDARD_PERIODE = 1;
@@ -21,6 +22,8 @@
     if (kv) return kv[2] + (lang ? '. kvartal ' : '. kv. ') + kv[1];
     return periode;
   }
+  // '2026-12-15' bliver '15. december 2026'
+  const datoNavn = (dato) => Number(dato.slice(8)) + '. ' + periodeNavn(dato.slice(0, 7), true);
   // '2026-10' minus 1 år bliver '2025-10'
   const traekAarFra = (periode, aar) => (Number(periode.slice(0, 4)) - aar) + periode.slice(4);
 
@@ -127,7 +130,17 @@
     tabelRamme.append(tabel);
     detaljer.append(lav('summary', '', 'Se tallene i en tabel'), tabelRamme);
 
-    boks.append(valg, tal, enhed, ramme, detaljer);
+    const vareNote = lav('p', 'graf-note');
+    boks.append(valg, tal, enhed, ramme, vareNote, detaljer);
+
+    if (data.kilde) {
+      const kilde = lav('p', 'graf-note');
+      const link = lav('a', '', data.kilde.navn);
+      link.href = data.kilde.url;
+      kilde.append('Kilde: ', link, '. Offentliggjort ' + datoNavn(data.offentliggjort) +
+        ', hentet ' + datoNavn(data.hentet) + '. ' + (data.note || ''));
+      boks.append(kilde);
+    }
 
     let chart = null;
     if (window.Chart) {
@@ -135,7 +148,15 @@
       const blaek = css(boks, '--blaek');
       const hvid = css(boks, '--hvid');
       const skrift = { family: css(boks, '--broed'), size: 14 };
-      const sidste = (c) => c.dataIndex === c.dataset.data.length - 1;
+      // Vis en prik ved det seneste tal og ved tal uden naboer, som ellers ikke ville kunne ses
+      const prik = (c) => {
+        const tal = c.dataset.data;
+        const i = c.dataIndex;
+        const mangler = (n) => tal[n] === null || tal[n] === undefined;
+        if (mangler(i)) return 0;
+        if (tal.slice(i + 1).every((v) => v === null)) return 5;
+        return mangler(i - 1) && mangler(i + 1) ? 4 : 0;
+      };
       chart = new Chart(laerred, {
         type: 'line',
         data: {
@@ -146,7 +167,7 @@
             borderWidth: 2.5,
             borderJoinStyle: 'round',
             borderCapStyle: 'round',
-            pointRadius: (c) => (sidste(c) ? 5 : 0),
+            pointRadius: prik,
             pointHoverRadius: 6,
             pointHitRadius: 20,
             pointBackgroundColor: farve,
@@ -226,6 +247,9 @@
         aendring.textContent = '';
       }
 
+      vareNote.textContent = vare.note || '';
+      vareNote.hidden = !vare.note;
+
       titel.textContent = vare.navn + ', ' + periode.navn.toLowerCase();
       krop.replaceChildren(...punkter.slice().reverse().map(([p, v]) => {
         const tr = lav('tr');
@@ -239,7 +263,7 @@
         chart.data.labels = punkter.map(([p]) => periodeNavn(p, false));
         chart.data.datasets[0].data = punkter.map(([, v]) => v);
         chart.options.plugins.tooltip.callbacks = {
-          title: (t) => periodeNavn(punkter[t[0].dataIndex][0], true),
+          title: (t) => (t.length ? periodeNavn(punkter[t[0].dataIndex][0], true) : ''),
           label: (t) => talformat.format(t.parsed.y) + ' ' + data.enhed
         };
         chart.update();

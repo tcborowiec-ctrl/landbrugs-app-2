@@ -9,7 +9,7 @@ En hjemmeside, der giver hurtigt indblik i:
 
 Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-menuer.
 
-**Status:** Forside, menu, graf og dropdowns virker. **Tallene i graferne er opdigtede testtal**, indtil opgave 2.1-2.3 er lavet.
+**Status:** Forside, menu, graf og dropdowns virker. Kornpriserne er rigtige. **Gødning og maskiner viser opdigtede testtal**, indtil opgave 2.2 og 2.3 er lavet.
 
 ## Teknik
 
@@ -38,12 +38,13 @@ Findes nu:
 | `css/style.css` | Farver, skrift og layout |
 | `js/menu.js` | Dropdown-menuen, og hvilket emne der vises |
 | `js/graf.js` | Fælles graf med dropdowns, nøgletal og tabel til alle emner |
+| `data/korn.js` | Kornpriser fra Danmarks Statistik, januar 2005 til oktober 2026 |
 | `data/testdata.js` | Opdigtede testtal og en beskrivelse af dataformatet |
 | `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
 
 ## Sådan lægger du rigtige tal ind
 
-1. Lav en fil pr. emne, fx `data/korn.js`, med formatet øverst i `data/testdata.js`. Udelad `test: true`, så forsvinder advarslen og vandmærket.
+1. Lav en fil pr. emne. Brug `data/korn.js` som eksempel. Formatet er beskrevet øverst i `data/testdata.js`. Husk kilde og datoer, og udelad `test: true`, så forsvinder advarslen og vandmærket.
 2. Indlæs filen i `index.html` i stedet for testtallene. Rækkefølgen er Chart.js, data, `js/menu.js` og til sidst `js/graf.js`.
 3. Fjern emnets testtal fra `data/testdata.js`. Slet filen, når alle tre emner har rigtige tal, og ret teksten i sidefoden.
 

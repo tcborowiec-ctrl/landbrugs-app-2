@@ -1,13 +1,17 @@
 // TESTDATA: alle tal i denne fil er opdigtede og beregnet med en formel.
-// Filen slettes, når opgave 2.1, 2.2 og 2.3 har lagt rigtige tal ind.
+// Filen slettes, når opgave 2.2 og 2.3 har lagt rigtige tal ind.
 //
 // Sådan ser data for ét emne ud (samme format til rigtige tal, men uden "test: true"):
 //   window.LANDBRUGSDATA.korn = {
 //     test: true,                      // viser advarsel og vandmærke
 //     enhed: 'kr. pr. 100 kg',
 //     valgNavn: 'Kornsort',            // teksten over den første dropdown
+//     kilde: { navn: '...', url: 'https://...' },   // udelades for testtal
+//     offentliggjort: '2026-12-15',    // skal med, når der er en kilde
+//     hentet: '2026-12-29',
+//     note: '...',                     // valgfri tekst om alle tal
 //     varer: [
-//       { id: 'hvede', navn: 'Hvede', punkter: [['2026-09', 142], ['2026-10', 151]] }
+//       { id: 'hvede', navn: 'Hvede', punkter: [['2026-09', 142], ['2026-10', 151]] }   // og evt. note: '...'
 //     ]
 //   };
 // Perioder skrives '2026-10' (måned), '2026K3' (kvartal) eller '2026' (år), ældste først.
@@ -33,17 +37,6 @@ window.LANDBRUGSDATA = window.LANDBRUGSDATA || {};
 
   const md = maaneder(2019, 96);
   const kv = kvartaler(2020, 27);
-
-  window.LANDBRUGSDATA.korn = {
-    test: true,
-    enhed: 'kr. pr. 100 kg',
-    valgNavn: 'Kornsort',
-    varer: [
-      { id: 'hvede', navn: 'Hvede (testtal)', punkter: opdigt(md, 100, 20, 0.2, 0) },
-      { id: 'byg', navn: 'Byg (testtal)', punkter: opdigt(md, 90, 15, 0.1, 2) },
-      { id: 'raps', navn: 'Raps (testtal)', punkter: opdigt(md, 300, 50, 0.5, 4) }
-    ]
-  };
 
   window.LANDBRUGSDATA.goedning = {
     test: true,
