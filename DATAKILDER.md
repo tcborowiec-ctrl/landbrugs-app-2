@@ -55,10 +55,9 @@ Vi fandt ingen fri kilde med rigtige priser på brugte maskiner i Danmark.
 - **Maskinbladet: ikke undersøgt.** Siden afviste vores automatiske opslag.
 - **Danmarks Statistik, LPRIS22: må bruges.** Prisindeks pr. kvartal: 0615 traktorer, 0580 markmaskiner, 0590 høstmaskiner. Det viser prisudvikling, ikke hvad en bestemt maskine koster, og må ikke kaldes brugtpriser.
 
-**Mulige veje (ejeren vælger):**
-1. Vis indekset som graf, og link til søgninger på Mascus og Klaravik.
-2. Spørg Klaravik om lov til at vise priser fra afsluttede auktioner.
-3. Ejeren indtaster selv priser, han eller hun har fra egne handler eller tilbud.
+**Beslutning (ejeren, 29. december 2026):** Vis indekset som graf, og link til Mascus og Klaravik.
+
+Fravalgt indtil videre: at spørge Klaravik om lov til at vise auktionspriser, og at ejeren selv indtaster priser.
 
 Billeder: brug egne billeder eller billeder med fri licens. Tag dem ikke fra annoncer.
 
