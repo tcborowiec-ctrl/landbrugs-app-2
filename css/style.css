@@ -15,10 +15,10 @@
 }
 
 /* Hvert emne har sin egen farve og tekstfarve */
-.korn     { --farve: var(--raps); --paa-farve: var(--blaek); }
-.goedning { --farve: var(--muld); --paa-farve: var(--hvid); }
-.maskiner { --farve: var(--roed); --paa-farve: var(--hvid); }
-.trepart  { --farve: var(--vand); --paa-farve: var(--hvid); }
+.korn     { --farve: var(--raps); --paa-farve: var(--blaek); --linje: #8A6400; }
+.goedning { --farve: var(--muld); --paa-farve: var(--hvid); --linje: var(--muld); }
+.maskiner { --farve: var(--roed); --paa-farve: var(--hvid); --linje: var(--roed); }
+.trepart  { --farve: var(--vand); --paa-farve: var(--hvid); --linje: var(--vand); }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -211,6 +211,40 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.05; }
   text-align: center;
 }
 .graf-plads p { max-width: 28rem; margin: 0; }
+/* Fælles graf (js/graf.js) */
+.graf { border-bottom: 8px solid var(--farve); padding-bottom: 1.25rem; }
+.graf p { margin: 0; }
+.graf-test { margin-bottom: 1.5rem !important; padding: .8rem 1rem; background: var(--blaek); color: var(--hvid); }
+.graf-test strong { color: var(--raps); }
+.graf-valgraekke { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; }
+.graf-valg { flex: 0 1 17rem; min-width: 0; }
+.graf-valg label { display: block; margin-bottom: .3rem; font: 600 1.0625rem/1.3 var(--skrift); color: var(--hegn); }
+.graf-valg select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: .4rem .7rem;
+  border: 2px solid var(--hegn);
+  border-radius: 6px;
+  background: var(--hvid);
+  color: var(--blaek);
+  font: 1.0625rem/1.3 var(--broed);
+  cursor: pointer;
+}
+.graf-tal { margin: 1.75rem 0 1.25rem; }
+.graf-seneste strong { font: 700 clamp(2.4rem, 5vw, 3.5rem)/1 var(--skrift); color: var(--hegn); }
+.graf-enhed { font-size: .9375rem; }
+.graf-ramme { position: relative; height: clamp(260px, 34vw, 400px); }
+.graf-ramme.tom { display: grid; place-items: center; height: auto; }
+.graf-besked { padding: 2rem 1rem; background: var(--himmel); text-align: center; }
+.graf-tabel { margin-top: 1rem; }
+.graf-tabel summary { display: inline-block; padding: .6rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.graf-tabelramme { max-width: 34rem; max-height: 22rem; overflow: auto; }
+.graf-tabel table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.graf-tabel caption { padding: .5rem 0; text-align: left; font-weight: 600; }
+.graf-tabel th, .graf-tabel td { padding: .45rem .75rem .45rem 0; border-bottom: 1px solid rgb(20 36 29 / .18); text-align: left; font-weight: 400; }
+.graf-tabel thead th { position: sticky; top: 0; background: var(--hvid); font-weight: 600; }
+.graf-tabel td, .graf-tabel thead th:last-child { text-align: right; }
+
 .fakta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));

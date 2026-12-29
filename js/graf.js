@@ -1,0 +1,257 @@
+// Fælles graf til alle emner.
+// <div class="graf" data-graf="korn"></div> i index.html bliver til dropdowns, nøgletal,
+// graf og tabel med tallene fra window.LANDBRUGSDATA.korn. Formatet står i data/testdata.js.
+(function () {
+  const PERIODER = [
+    { navn: 'Seneste år', aar: 1 },
+    { navn: 'Seneste 3 år', aar: 3 },
+    { navn: 'Seneste 5 år', aar: 5 },
+    { navn: 'Alle år', aar: null }
+  ];
+  const STANDARD_PERIODE = 1;
+  const MD_KORT = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  const MD_LANG = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+  const talformat = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 1 });
+  const css = (el, navn) => getComputedStyle(el).getPropertyValue(navn).trim();
+
+  function periodeNavn(periode, lang) {
+    const md = /^(\d{4})-(\d{2})$/.exec(periode);
+    if (md) return (lang ? MD_LANG : MD_KORT)[md[2] - 1] + ' ' + md[1];
+    const kv = /^(\d{4})K(\d)$/.exec(periode);
+    if (kv) return kv[2] + (lang ? '. kvartal ' : '. kv. ') + kv[1];
+    return periode;
+  }
+  // '2026-10' minus 1 år bliver '2025-10'
+  const traekAarFra = (periode, aar) => (Number(periode.slice(0, 4)) - aar) + periode.slice(4);
+
+  function lav(tag, klasse, tekst) {
+    const el = document.createElement(tag);
+    if (klasse) el.className = klasse;
+    if (tekst) el.textContent = tekst;
+    return el;
+  }
+
+  function lavDropdown(raekke, id, navn, valg, valgt) {
+    const felt = lav('div', 'graf-valg');
+    const label = lav('label', '', navn);
+    const select = lav('select');
+    select.id = id;
+    label.htmlFor = id;
+    valg.forEach((tekst, i) => select.add(new Option(tekst, i, i === valgt, i === valgt)));
+    felt.append(label, select);
+    raekke.append(felt);
+    return select;
+  }
+
+  // Lodret streg ved det punkt, man peger på
+  const sigtelinje = {
+    id: 'sigtelinje',
+    beforeDatasetsDraw(chart) {
+      const aktiv = chart.tooltip && chart.tooltip.getActiveElements()[0];
+      if (!aktiv) return;
+      const { ctx, chartArea } = chart;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(20, 36, 29, .45)';
+      ctx.beginPath();
+      ctx.moveTo(aktiv.element.x, chartArea.top);
+      ctx.lineTo(aktiv.element.x, chartArea.bottom);
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  // Vandmærke, så testtal også kan kendes på et skærmbillede
+  const vandmaerke = {
+    id: 'vandmaerke',
+    beforeDatasetsDraw(chart, _args, indstilling) {
+      if (!indstilling.vis) return;
+      const { ctx, chartArea: a } = chart;
+      ctx.save();
+      ctx.fillStyle = 'rgba(20, 36, 29, .13)';
+      ctx.font = '700 ' + Math.min(110, (a.right - a.left) / 5) + 'px ' + css(document.documentElement, '--skrift');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('TESTTAL', (a.left + a.right) / 2, (a.top + a.bottom) / 2);
+      ctx.restore();
+    }
+  };
+
+  function lavGraf(boks) {
+    const noegle = boks.dataset.graf;
+    const data = (window.LANDBRUGSDATA || {})[noegle];
+    boks.replaceChildren();
+    if (!data || !data.varer.length) {
+      boks.append(lav('p', 'graf-besked', 'Tallene kunne ikke indlæses.'));
+      return;
+    }
+
+    if (data.test) {
+      const advarsel = lav('p', 'graf-test');
+      advarsel.append(lav('strong', '', 'Testtal.'), ' Tallene er opdigtede og kommer ikke fra kilden nedenfor.');
+      boks.append(advarsel);
+    }
+
+    const valg = lav('div', 'graf-valgraekke');
+    const vareValg = lavDropdown(valg, noegle + '-vare', data.valgNavn, data.varer.map((v) => v.navn), 0);
+    const periodeValg = lavDropdown(valg, noegle + '-periode', 'Periode', PERIODER.map((p) => p.navn), STANDARD_PERIODE);
+
+    const tal = lav('div', 'graf-tal');
+    tal.setAttribute('aria-live', 'polite');
+    const seneste = lav('p', 'graf-seneste');
+    const aendring = lav('p', 'graf-aendring');
+    tal.append(seneste, aendring);
+
+    const enhed = lav('p', 'graf-enhed', data.enhed);
+    const ramme = lav('div', 'graf-ramme');
+    const laerred = lav('canvas');
+    laerred.setAttribute('role', 'img');
+    ramme.append(laerred);
+
+    const detaljer = lav('details', 'graf-tabel');
+    const tabelRamme = lav('div', 'graf-tabelramme');
+    tabelRamme.tabIndex = 0;
+    tabelRamme.setAttribute('role', 'region');
+    tabelRamme.setAttribute('aria-label', 'Tabel med tallene i grafen');
+    const tabel = lav('table');
+    const titel = lav('caption');
+    const hoved = lav('thead');
+    const krop = lav('tbody');
+    const hovedRaekke = lav('tr');
+    ['Periode', data.enhed].forEach((tekst) => {
+      const th = lav('th', '', tekst);
+      th.scope = 'col';
+      hovedRaekke.append(th);
+    });
+    hoved.append(hovedRaekke);
+    tabel.append(titel, hoved, krop);
+    tabelRamme.append(tabel);
+    detaljer.append(lav('summary', '', 'Se tallene i en tabel'), tabelRamme);
+
+    boks.append(valg, tal, enhed, ramme, detaljer);
+
+    let chart = null;
+    if (window.Chart) {
+      const farve = css(boks, '--linje');
+      const blaek = css(boks, '--blaek');
+      const hvid = css(boks, '--hvid');
+      const skrift = { family: css(boks, '--broed'), size: 14 };
+      const sidste = (c) => c.dataIndex === c.dataset.data.length - 1;
+      chart = new Chart(laerred, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            data: [],
+            borderColor: farve,
+            borderWidth: 2.5,
+            borderJoinStyle: 'round',
+            borderCapStyle: 'round',
+            pointRadius: (c) => (sidste(c) ? 5 : 0),
+            pointHoverRadius: 6,
+            pointHitRadius: 20,
+            pointBackgroundColor: farve,
+            pointBorderColor: hvid,
+            pointBorderWidth: 2,
+            pointHoverBackgroundColor: farve,
+            pointHoverBorderColor: hvid,
+            pointHoverBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          locale: 'da-DK',
+          layout: { padding: { top: 10, right: 10 } },
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: 'rgba(20, 36, 29, .4)' },
+              ticks: { color: blaek, font: skrift, maxRotation: 0, autoSkipPadding: 28 }
+            },
+            y: {
+              grace: '8%',
+              grid: { color: 'rgba(20, 36, 29, .12)' },
+              border: { display: false },
+              ticks: { color: blaek, font: skrift, maxTicksLimit: 6, precision: 0, padding: 8 }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            vandmaerke: { vis: Boolean(data.test) },
+            tooltip: {
+              displayColors: false,
+              backgroundColor: css(boks, '--hegn'),
+              padding: 12,
+              cornerRadius: 6,
+              titleFont: { family: skrift.family, size: 14, weight: 'normal' },
+              bodyFont: { family: skrift.family, size: 16, weight: 'bold' }
+            }
+          }
+        },
+        plugins: [sigtelinje, vandmaerke]
+      });
+      // Grafen har ingen størrelse, mens emnet er skjult. Mål igen, når der skiftes emne.
+      // menu.js skal indlæses før denne fil, så emnet er synligt, når der måles.
+      window.addEventListener('hashchange', () => {
+        if (boks.offsetWidth) chart.resize();
+      });
+    } else {
+      // Uden internet mangler Chart.js. Tabellen virker stadig.
+      ramme.replaceChildren(lav('p', 'graf-besked', 'Grafen kræver internet. Du kan se tallene i tabellen herunder.'));
+      ramme.classList.add('tom');
+      detaljer.open = true;
+    }
+
+    function opdater() {
+      const vare = data.varer[vareValg.value];
+      const periode = PERIODER[periodeValg.value];
+      const slut = vare.punkter[vare.punkter.length - 1][0];
+      const fra = periode.aar ? traekAarFra(slut, periode.aar) : '';
+      const punkter = vare.punkter.filter(([p]) => p >= fra);
+
+      const medTal = vare.punkter.filter(([, v]) => v !== null);
+      const [nyPeriode, nyVaerdi] = medTal[medTal.length - 1];
+      seneste.replaceChildren(
+        lav('strong', '', talformat.format(nyVaerdi)),
+        ' ' + data.enhed + ', ' + periodeNavn(nyPeriode, true)
+      );
+      const foer = medTal.find(([p]) => p === traekAarFra(nyPeriode, 1));
+      if (foer && foer[1] !== 0) {
+        const pct = Math.round((nyVaerdi / foer[1] - 1) * 1000) / 10;
+        const retning = pct > 0 ? 'Steget ' : 'Faldet ';
+        aendring.textContent = (pct === 0 ? 'Uændret' : retning + talformat.format(Math.abs(pct)) + ' %') + ' på et år';
+      } else {
+        aendring.textContent = '';
+      }
+
+      titel.textContent = vare.navn + ', ' + periode.navn.toLowerCase();
+      krop.replaceChildren(...punkter.slice().reverse().map(([p, v]) => {
+        const tr = lav('tr');
+        const th = lav('th', '', periodeNavn(p, true));
+        th.scope = 'row';
+        tr.append(th, lav('td', '', v === null ? 'mangler' : talformat.format(v)));
+        return tr;
+      }));
+
+      if (chart) {
+        chart.data.labels = punkter.map(([p]) => periodeNavn(p, false));
+        chart.data.datasets[0].data = punkter.map(([, v]) => v);
+        chart.options.plugins.tooltip.callbacks = {
+          title: (t) => periodeNavn(punkter[t[0].dataIndex][0], true),
+          label: (t) => talformat.format(t.parsed.y) + ' ' + data.enhed
+        };
+        chart.update();
+        laerred.setAttribute('aria-label', 'Graf over ' + vare.navn + ', ' + periode.navn.toLowerCase() +
+          '. Alle tal står i tabellen under grafen.');
+      }
+    }
+
+    vareValg.addEventListener('change', opdater);
+    periodeValg.addEventListener('change', opdater);
+    opdater();
+  }
+
+  document.querySelectorAll('[data-graf]').forEach(lavGraf);
+})();

@@ -9,11 +9,11 @@ En hjemmeside, der giver hurtigt indblik i:
 
 Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-menuer.
 
-**Status:** Forsiden, menuen og designet er klar. Grafer og tal mangler endnu.
+**Status:** Forside, menu, graf og dropdowns virker. **Tallene i graferne er opdigtede testtal**, indtil opgave 2.1-2.3 er lavet.
 
 ## Teknik
 
-Almindelig HTML, CSS og JavaScript uden byggetrin. Graferne laves med Chart.js. Der skal ikke installeres andet end en browser.
+Almindelig HTML, CSS og JavaScript uden byggetrin. Graferne laves med Chart.js 4.6.4, som hentes fra jsDelivr, når siden åbnes. Graferne kræver derfor internet. Uden internet vises tallene i en tabel. Der skal ikke installeres andet end en browser.
 
 Alt på siden kan ses af dem, der åbner den. Læg derfor aldrig nøgler eller adgangskoder i koden.
 
@@ -37,13 +37,17 @@ Findes nu:
 | `index.html` | Hele siden: forside og de fire emner |
 | `css/style.css` | Farver, skrift og layout |
 | `js/menu.js` | Dropdown-menuen, og hvilket emne der vises |
+| `js/graf.js` | Fælles graf med dropdowns, nøgletal og tabel til alle emner |
+| `data/testdata.js` | Opdigtede testtal og en beskrivelse af dataformatet |
 | `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
 
-Planlagt:
+## Sådan lægger du rigtige tal ind
 
-| Sti | Indhold |
-|-----|---------|
-| `data/` | Priser og tal, gemt som JavaScript-filer, så siden kan åbnes uden en server |
+1. Lav en fil pr. emne, fx `data/korn.js`, med formatet øverst i `data/testdata.js`. Udelad `test: true`, så forsvinder advarslen og vandmærket.
+2. Indlæs filen i `index.html` i stedet for testtallene. Rækkefølgen er Chart.js, data, `js/menu.js` og til sidst `js/graf.js`.
+3. Fjern emnets testtal fra `data/testdata.js`. Slet filen, når alle tre emner har rigtige tal, og ret teksten i sidefoden.
+
+Tallene gemmes som JavaScript-filer, så siden kan åbnes uden en server.
 
 ## Samarbejde
 
