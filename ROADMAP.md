@@ -5,7 +5,7 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 | Nr. | Opgave | Færdig når | Status | Model | Branch | Note |
 |-----|--------|------------|--------|-------|--------|------|
 | 1.1 | Find datakilder til alle fire emner | Hvert emne har en kilde, og det er noteret, om vi må bruge tallene, og hvor tit de opdateres | Færdig | Claude Code | main | Se `DATAKILDER.md`. Ingen fri kilde til rigtige brugtpriser, kun prisindeks |
-| 1.2 | Byg forsiden med menu og design | Siden åbner i browseren og ser godt ud på mobil og computer | Klar | | | |
+| 1.2 | Byg forsiden med menu og design | Siden åbner i browseren og ser godt ud på mobil og computer | I gang | Claude Code | main | |
 | 1.3 | Lav fælles graf og dropdown med testdata | Grafen skifter, når man vælger noget andet, og testdata er tydeligt mærket | Klar | | | Efter 1.2 |
 | 2.1 | Kornpriser | Man kan vælge kornsort og periode og se rigtige priser med kilde og dato | Klar | | | Efter 1.1 og 1.3 |
 | 2.2 | Gødningspriser | Man kan vælge gødningstype og se rigtige priser med kilde og dato | Klar | | | Efter 1.1 og 1.3 |
