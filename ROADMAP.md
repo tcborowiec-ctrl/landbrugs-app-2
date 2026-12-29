@@ -14,5 +14,11 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 | 2.5 | Såsæd | Man kan vælge afgrøde og se rigtige priser på såsæd med kilde og dato på kornsiden | Færdig | Claude Code | main | Tallene er i `data/saasaed.js`. Nye årstal kommer i april |
 | 3.1 | Gør det nemt at opdatere tallene | Nye tal kan lægges ind efter en kort vejledning eller hentes automatisk | Færdig | Claude Code | main | Dobbeltklik på `Opdater tal.cmd`. Scriptet er `vaerktoejer/opdater.ps1`. Se "Opdater tallene" i `README.md` |
 | 3.2 | Læg siden på nettet | Siden kan åbnes på telefonen via et link, og ejeren har godkendt, hvem der kan se den | Færdig | Claude Code | main | https://tcborowiec-ctrl.github.io/landbrugs-app-2/ Ejeren har valgt, at alle må se siden og koden. Push til main udgiver automatisk |
+| 4.1 | Kornpriser ab gård | Man kan se, hvad landmanden får for hvede, rug, raps, foderbyg og maltbyg, med kilde og dato | I gang | Claude Code | main | Danmarks Statistik, LPRIS11 (månedlig) |
+| 4.2 | Daglige priser på korn og NPK | Siden viser dagens pris fra en kilde, vi må bruge, eller ejerens egne tilbud | Klar | | | Vi fandt ingen fri daglig kilde. Ejeren skal vælge løsning. Se `DATAKILDER.md` |
+| 4.3 | Dagens nyheder på forsiden | Forsiden viser de nyeste vigtige nyheder for landmænd med dato og link | Klar | | | Officielle nyheder fra sgav.dk. LandbrugsAvisen må ikke bruges |
+| 4.4 | Husk-liste med regler og frister | Forsiden viser de næste frister, hver med kilde til den gældende regel | Klar | | | Tjek hver dato i bekendtgørelsen. Mange regler skifter 1. januar 2027 |
+| 4.5 | Maskinbladet og traktorsøgning | Man kan åbne Maskinbladet og en færdig traktorsøgning med ejerens kriterier | I gang | Claude Code | main | Kun links, ingen kopierede annoncer |
+| 4.6 | Automatisk daglig opdatering | Tal og nyheder hentes hver dag, uden at nogen skal gøre noget | Klar | | | Fx GitHub Actions med `vaerktoejer/opdater.ps1` |
 
 ## Idéer og fejl
