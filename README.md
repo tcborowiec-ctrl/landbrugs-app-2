@@ -40,6 +40,7 @@ Findes nu:
 | `css/style.css` | Farver, skrift og layout |
 | `js/menu.js` | Dropdown-menuen, og hvilket emne der vises |
 | `js/graf.js` | Fælles graf med dropdowns, nøgletal og tabel til alle emner |
+| `data/korn-gaard.js` | Salgspris på korn og raps ab gård fra Danmarks Statistik, månedligt fra januar 2025 |
 | `data/korn.js` | Kornpriser fra Danmarks Statistik, januar 2005 til oktober 2026 |
 | `data/saasaed.js` | Såsædspriser fra Danmarks Statistik, årligt 2020-2025 |
 | `data/goedning-eu.js` | Gødningspriser i EU, månedligt fra januar 2019 |
@@ -62,7 +63,8 @@ Gør det fx én gang om måneden. Kornpriser og EU's gødningspriser kommer hver
 Det her skal rettes i hånden, fordi det ikke er tal fra en database:
 
 - datoerne under grøn trepart, og om CO2e-afgiften på husdyr er blevet vedtaget
-- links til Mascus og Klaravik
+- links til Maskinbladet, Mascus og Klaravik
+- traktorsøgningen (mærker, pris og årgang står i linkene i `index.html`)
 
 Til AI-modeller: Scriptet er `vaerktoejer/opdater.ps1`. En ny vare skal tilføjes både i datafilen og i scriptets liste med koder. Test på en kopi med `-Rod <mappe>`.
 

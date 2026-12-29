@@ -9,7 +9,7 @@ window.LANDBRUGSDATA.korn = {
   kilde: { navn: 'Danmarks Statistik, statistikbanken.dk/lpris10', url: 'https://www.statistikbanken.dk/lpris10' },
   offentliggjort: '2026-12-15',
   hentet: '2026-12-29',
-  note: 'De seneste måneder er foreløbige og kan blive ændret. Ændringen på et år har vi selv regnet ud.',
+  note: 'Tallene kommer fra en anden tabel end grafen ovenfor og kan derfor afvige lidt. De seneste måneder er foreløbige og kan blive ændret. Ændringen på et år har vi selv regnet ud.',
   varer: [
     {
       id: 'hvede',

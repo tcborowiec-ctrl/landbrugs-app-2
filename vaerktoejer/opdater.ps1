@@ -165,6 +165,12 @@ Invoke-Trin 'Korn' {
   Update-Datafil 'data/korn.js' (Select-Varer $d.tal $k) $d.dato
 }
 
+Invoke-Trin 'Korn ab gård' {
+  $k = @{ hvede = '1036'; rug = '1042'; foderbyg = '1046'; maltbyg = '1052'; raps = '1122' }
+  $d = Get-DstTal 'LPRIS11' 'ENHED' '320' 'Løbende priser' $k.Values
+  Update-Datafil 'data/korn-gaard.js' (Select-Varer $d.tal $k) $d.dato
+}
+
 Invoke-Trin 'Såsæd' {
   $k = @{ vinterhvede = '1380'; vaarhvede = '1385'; vinterrug = '1390'; hybridrug = '1392'; vinterbyg = '1395'; vaarbyg = '1400'; havre = '1405'; majs = '1410'; aerter = '1420'; raps = '1425' }
   $d = Get-DstTal 'LPRIS38' 'ENHED' '320' 'Løbende priser' $k.Values

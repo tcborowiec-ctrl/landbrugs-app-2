@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#12372A">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous" defer></script>
+  <script src="data/korn-gaard.js" defer></script>
   <script src="data/korn.js" defer></script>
   <script src="data/saasaed.js" defer></script>
   <script src="data/goedning-eu.js" defer></script>
@@ -73,8 +74,11 @@
         </div>
       </div>
       <div class="emne-indhold">
+        <!-- Rigtige tal fra data/korn-gaard.js -->
+        <h3>Det får landmanden, ab gård</h3>
+        <div class="graf" data-graf="kornGaard"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
         <!-- Rigtige tal fra data/korn.js -->
-        <h3>Salgspris på korn og raps</h3>
+        <h3>Salgspriser siden 2005</h3>
         <div class="graf" data-graf="korn"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
         <!-- Rigtige tal fra data/saasaed.js -->
         <h3>Købspris på såsæd</h3>
@@ -120,8 +124,40 @@
         <!-- Rigtige tal fra data/maskiner.js -->
         <h3>Prisudvikling</h3>
         <div class="graf" data-graf="maskiner"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
+        <h3>Find traktor</h3>
+        <p class="soegning">New Holland, Massey Ferguson, Case og Claas fra 2010 til 2020, 200.000 til 370.000 kr.</p>
+        <p class="soegning"><strong>Højst 6.500 timer:</strong> Siderne kan ikke filtrere på timer, så tjek timetallet i annoncen. Tjek også, om prisen er med moms.</p>
+        <div class="salg">
+          <div>
+            <h4>Maskinbladet</h4>
+            <ul>
+              <li><a href="https://www.maskinbladet.dk/maskiner/traktorer-c4afdc936-7adc-4293-b3c4-bfdfabbf4b04?brand_id=c576cbf4-eee3-4ba7-ac5d-389eacd06d8b&amp;price=200000%3B370000&amp;year=2010%3B2020">New Holland på Maskinbladet</a></li>
+              <li><a href="https://www.maskinbladet.dk/maskiner/traktorer-c4afdc936-7adc-4293-b3c4-bfdfabbf4b04?brand_id=cf6e19e1-65d1-43c6-b987-98e5230de221&amp;price=200000%3B370000&amp;year=2010%3B2020">Massey Ferguson på Maskinbladet</a></li>
+              <li><a href="https://www.maskinbladet.dk/maskiner/traktorer-c4afdc936-7adc-4293-b3c4-bfdfabbf4b04?brand_id=4c789934-3957-4273-ab5c-d5172d52fa53&amp;price=200000%3B370000&amp;year=2010%3B2020">Case IH på Maskinbladet</a></li>
+              <li><a href="https://www.maskinbladet.dk/maskiner/traktorer-c4afdc936-7adc-4293-b3c4-bfdfabbf4b04?brand_id=0d54c84c-de53-496d-91f7-85b4b7495357&amp;price=200000%3B370000&amp;year=2010%3B2020">Case på Maskinbladet</a></li>
+              <li><a href="https://www.maskinbladet.dk/maskiner/traktorer-c4afdc936-7adc-4293-b3c4-bfdfabbf4b04?brand_id=dd22d034-11db-42a1-a92e-f97c786fa545&amp;price=200000%3B370000&amp;year=2010%3B2020">Claas på Maskinbladet</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Mascus</h4>
+            <ul>
+              <li><a href="https://www.mascus.dk/+/catalogs=agriculture&amp;categories=tractors&amp;price.min=200000&amp;price.max=370000&amp;yearofmanufacture.min=2010&amp;yearofmanufacture.max=2020&amp;brands=new%2520holland/1,relevance,search.html">New Holland på Mascus</a></li>
+              <li><a href="https://www.mascus.dk/+/catalogs=agriculture&amp;categories=tractors&amp;price.min=200000&amp;price.max=370000&amp;yearofmanufacture.min=2010&amp;yearofmanufacture.max=2020&amp;brands=massey%2520ferguson/1,relevance,search.html">Massey Ferguson på Mascus</a></li>
+              <li><a href="https://www.mascus.dk/+/catalogs=agriculture&amp;categories=tractors&amp;price.min=200000&amp;price.max=370000&amp;yearofmanufacture.min=2010&amp;yearofmanufacture.max=2020&amp;brands=case%2520ih/1,relevance,search.html">Case IH på Mascus</a></li>
+              <li><a href="https://www.mascus.dk/+/catalogs=agriculture&amp;categories=tractors&amp;price.min=200000&amp;price.max=370000&amp;yearofmanufacture.min=2010&amp;yearofmanufacture.max=2020&amp;brands=claas/1,relevance,search.html">Claas på Mascus</a></li>
+            </ul>
+          </div>
+        </div>
         <h3>Se maskiner til salg nu</h3>
         <div class="salg">
+          <div>
+            <h4>Maskinbladet, annoncer</h4>
+            <ul>
+              <li><a href="https://www.maskinbladet.dk/maskiner/traktorer-c4afdc936-7adc-4293-b3c4-bfdfabbf4b04">Traktorer på Maskinbladet</a></li>
+              <li><a href="https://www.maskinbladet.dk/maskiner/brugte">Alle brugte maskiner på Maskinbladet</a></li>
+              <li><a href="https://www.maskinbladet.dk/maskiner/seneste-oprettede">Nyeste annoncer på Maskinbladet</a></li>
+            </ul>
+          </div>
           <div>
             <h4>Mascus, annoncer</h4>
             <ul>
