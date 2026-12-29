@@ -6,13 +6,13 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 |-----|--------|------------|--------|-------|--------|------|
 | 1.1 | Find datakilder til alle fire emner | Hvert emne har en kilde, og det er noteret, om vi må bruge tallene, og hvor tit de opdateres | Færdig | Claude Code | main | Se `DATAKILDER.md`. Ingen fri kilde til rigtige brugtpriser, kun prisindeks |
 | 1.2 | Byg forsiden med menu og design | Siden åbner i browseren og ser godt ud på mobil og computer | Færdig | Claude Code | main | Hvert emne har en boks med klassen `graf-plads` i `index.html`, hvor graf og dropdown skal ind |
-| 1.3 | Lav fælles graf og dropdown med testdata | Grafen skifter, når man vælger noget andet, og testdata er tydeligt mærket | Færdig | Claude Code | main | Grafen er i `js/graf.js`. Se "Sådan lægger du rigtige tal ind" i `README.md` |
-| 2.1 | Kornpriser | Man kan vælge kornsort og periode og se rigtige priser med kilde og dato | Færdig | Claude Code | main | Tallene er i `data/korn.js` og skal opdateres i hånden indtil 3.1 |
+| 1.3 | Lav fælles graf og dropdown med testdata | Grafen skifter, når man vælger noget andet, og testdata er tydeligt mærket | Færdig | Claude Code | main | Grafen er i `js/graf.js`. Se "Sådan tilføjer du en ny graf" i `README.md` |
+| 2.1 | Kornpriser | Man kan vælge kornsort og periode og se rigtige priser med kilde og dato | Færdig | Claude Code | main | Tallene er i `data/korn.js` |
 | 2.2 | Gødningspriser | Man kan vælge gødningstype og se rigtige priser med kilde og dato | Færdig | Claude Code | main | EU-priser i `data/goedning-eu.js`, dansk indeks i `data/goedning-dk.js`. Nyt felt `brud` i `js/graf.js` viser metodeskift |
 | 2.3 | Brugte maskiner | Man kan vælge maskintype og se prisindeks med kilde og dato, et billede, som vi må bruge, og links til Mascus og Klaravik. Det står tydeligt, at indekset ikke er brugtpriser | Færdig | Claude Code | main | Indekset er i `data/maskiner.js`. `data/testdata.js` er slettet, og dataformatet står nu øverst i `js/graf.js`. Mascus må ikke kopieres |
-| 2.4 | Grøn trepart | Siden forklarer kort aftalen, vigtige datoer og tal med links til kilder | Færdig | Claude Code | main | Projekttal er i `data/trepart.js`. Mål, hektar og datoer står i `index.html` og skal rettes i hånden. Regnemåden står i `DATAKILDER.md` |
+| 2.4 | Grøn trepart | Siden forklarer kort aftalen, vigtige datoer og tal med links til kilder | Færdig | Claude Code | main | Projekttal er i `data/trepart.js`. Mål og hektar står i `index.html` og opdateres af scriptet fra 3.1. Datoerne skal rettes i hånden. Regnemåden står i `DATAKILDER.md` |
 | 2.5 | Såsæd | Man kan vælge afgrøde og se rigtige priser på såsæd med kilde og dato på kornsiden | Færdig | Claude Code | main | Tallene er i `data/saasaed.js`. Nye årstal kommer i april |
-| 3.1 | Gør det nemt at opdatere tallene | Nye tal kan lægges ind efter en kort vejledning eller hentes automatisk | I gang | Claude Code | main | Efter 2.1-2.3 |
+| 3.1 | Gør det nemt at opdatere tallene | Nye tal kan lægges ind efter en kort vejledning eller hentes automatisk | Færdig | Claude Code | main | Dobbeltklik på `Opdater tal.cmd`. Scriptet er `vaerktoejer/opdater.ps1`. Se "Opdater tallene" i `README.md` |
 | 3.2 | Læg siden på nettet | Siden kan åbnes på telefonen via et link, og ejeren har godkendt, hvem der kan se den | Klar | | | Spørg ejeren før udgivelse |
 
 ## Idéer og fejl

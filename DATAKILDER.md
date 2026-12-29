@@ -1,6 +1,6 @@
 # Datakilder
 
-Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet rigtige tal fra kilden.
+Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet rigtige tal fra kilden. Tallene hentes med `vaerktoejer/opdater.ps1`.
 
 ## Overblik
 
