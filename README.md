@@ -41,6 +41,8 @@ Findes nu:
 | `js/menu.js` | Dropdown-menuen, og hvilket emne der vises |
 | `js/graf.js` | Fælles graf med dropdowns, nøgletal og tabel til alle emner |
 | `js/tilbud.js` | Felt til egne tilbud på korn og NPK. Gemmes kun i brugerens browser |
+| `js/frister.js` | Huskelisten på forsiden |
+| `data/frister.js` | Frister og forbud til huskelisten, med kilde til hver |
 | `data/korn-gaard.js` | Salgspris på korn og raps ab gård fra Danmarks Statistik, månedligt fra januar 2025 |
 | `data/korn.js` | Kornpriser fra Danmarks Statistik, januar 2005 til oktober 2026 |
 | `data/saasaed.js` | Såsædspriser fra Danmarks Statistik, årligt 2020-2025 |
@@ -63,6 +65,7 @@ Gør det fx én gang om måneden. Kornpriser og EU's gødningspriser kommer hver
 
 Det her skal rettes i hånden, fordi det ikke er tal fra en database:
 
+- huskelisten på forsiden (`data/frister.js`). Gennemgå den mindst hver tredje måned, og ret datoen `tjekket`. Ellers viser siden en advarsel
 - datoerne under grøn trepart, og om CO2e-afgiften på husdyr er blevet vedtaget
 - links til Maskinbladet, Mascus og Klaravik
 - traktorsøgningen (mærker, pris og årgang står i linkene i `index.html`)

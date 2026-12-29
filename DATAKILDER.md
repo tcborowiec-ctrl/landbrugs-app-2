@@ -109,6 +109,14 @@ Billeder: brug egne billeder eller billeder med fri licens. Tag dem ikke fra ann
 - Afgiften er **aftalt, men vi fandt ingen vedtaget lov**. Ifølge https://gransk.nu/landbrug/ var der intet lovforslag pr. 28. oktober 2026. Tjekket igen 29. december 2026 i Folketingets åbne data (https://oda.ft.dk): intet lovforslag i 2026-27 med husdyrafgiften i titlen.
 - Gødskningsloven (L 5) blev vedtaget 3. september 2026 og er lov nr. 759 af 8. september 2026. Den træder i kraft 1. januar 2027 (§ 57), men gælder ikke for planperioden 2026-2027. Se https://www.retsinformation.dk/eli/lta/2026/759
 
+## Frister og regler (opgave 4.4)
+
+- Lovteksten kan læses som XML ved at sætte `/xml` efter adressen, fx https://www.retsinformation.dk/eli/lta/2026/1405/xml. Lav kun få opslag ad gangen, ellers afviser siden dem.
+- Læst 29. december 2026: BEK 1405/2026 (gødning og jordbearbejdning 2027), BEK 1231/2026 (markregulering 2027), BEK 1232/2026 (udlednings- og gødningsregnskab 2027), BEK 1234/2026 med ændring i 1474/2026 (konditionalitet 2027), BEK 673/2026 (efterafgrøder 2026/27), BEK 654/2026 og 1018/2025 (gødningsregnskab) og BEK 1616/2025 (sprøjtejournal).
+- **Mangler:** Den endelige bekendtgørelse om ansøgninger i Tast selv for 2027. Datoerne for Fællesskema 2027 er fra styrelsens nyhed om udkastet 22. oktober 2026, og det står på siden.
+- I 2027 er fristen for at indberette forårsgødskning 1. oktober. Styrelsen forventer 10. september i 2028.
+- Listen dækker det, der er relevant for korn, raps og husdyrgødning. Regler for majs, kartofler og roer er udeladt.
+
 ## Nyheder (opgave 4.3)
 
 - **sgav.dk:** https://www.sgav.dk/alle-nyheder har dato, emne ("Landbrug") og link. Vi fandt intet RSS-feed. `robots.txt` tillader adgang.
