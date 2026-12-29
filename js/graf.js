@@ -9,7 +9,7 @@
     { navn: 'Seneste 10 år', aar: 10 },
     { navn: 'Alle år', aar: null }
   ];
-  const STANDARD_PERIODE = 1;
+  const STANDARD_AAR = 3;
   const MD_KORT = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const MD_LANG = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
   const talformat = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 1 });
@@ -94,9 +94,16 @@
       boks.append(advarsel);
     }
 
+    // Vis kun perioder, der er kortere end tallene. Årlige tal vises i fuld længde fra start.
+    const allePerioder = data.varer.flatMap((v) => v.punkter.map(([p]) => p)).sort();
+    const antalAar = allePerioder[allePerioder.length - 1].slice(0, 4) - allePerioder[0].slice(0, 4);
+    const aarlig = allePerioder[0].length === 4;
+    const perioder = PERIODER.filter((p) => !p.aar || (p.aar < antalAar && !(aarlig && p.aar === 1)));
+    const standard = perioder.findIndex((p) => p.aar === (aarlig ? null : STANDARD_AAR));
+
     const valg = lav('div', 'graf-valgraekke');
     const vareValg = lavDropdown(valg, noegle + '-vare', data.valgNavn, data.varer.map((v) => v.navn), 0);
-    const periodeValg = lavDropdown(valg, noegle + '-periode', 'Periode', PERIODER.map((p) => p.navn), STANDARD_PERIODE);
+    const periodeValg = lavDropdown(valg, noegle + '-periode', 'Periode', perioder.map((p) => p.navn), Math.max(0, standard));
 
     const tal = lav('div', 'graf-tal');
     tal.setAttribute('aria-live', 'polite');
@@ -227,7 +234,7 @@
 
     function opdater() {
       const vare = data.varer[vareValg.value];
-      const periode = PERIODER[periodeValg.value];
+      const periode = perioder[periodeValg.value];
       const slut = vare.punkter[vare.punkter.length - 1][0];
       const fra = periode.aar ? traekAarFra(slut, periode.aar) : '';
       const punkter = vare.punkter.filter(([p]) => p >= fra);

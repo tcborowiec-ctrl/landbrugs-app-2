@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous" defer></script>
   <script src="data/korn.js" defer></script>
+  <script src="data/saasaed.js" defer></script>
   <script src="data/testdata.js" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/graf.js" defer></script>
@@ -43,7 +44,7 @@
       <div class="marker">
         <a class="mark korn" href="#korn">
           <img src="billeder/korn.svg" alt="">
-          <span class="mark-tekst"><strong>Korn</strong><span>Priser på hvede, byg, rug, havre og raps</span></span>
+          <span class="mark-tekst"><strong>Korn</strong><span>Priser på korn, raps og såsæd</span></span>
         </a>
         <a class="mark goedning" href="#goedning">
           <img src="billeder/goedning.svg" alt="">
@@ -65,15 +66,19 @@
         <img class="emne-billede" src="billeder/korn.svg" alt="">
         <div class="emne-tekst">
           <h2 tabindex="-1">Korn</h2>
-          <p class="intro">Se, hvad landmænd får for deres korn, måned for måned siden 2005.</p>
+          <p class="intro">Se, hvad landmænd får for deres korn, og hvad såsæden koster.</p>
         </div>
       </div>
       <div class="emne-indhold">
         <!-- Rigtige tal fra data/korn.js -->
+        <h3>Salgspris på korn og raps</h3>
         <div class="graf" data-graf="korn"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
+        <!-- Rigtige tal fra data/saasaed.js -->
+        <h3>Købspris på såsæd</h3>
+        <div class="graf" data-graf="saasaed"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
         <dl class="fakta">
           <div><dt>Du kan vælge</dt><dd>Afgrøde og periode</dd></div>
-          <div><dt>Opdateres</dt><dd>Hver måned</dd></div>
+          <div><dt>Opdateres</dt><dd>Kornpriser hver måned, såsæd hvert år</dd></div>
         </dl>
       </div>
     </section>
@@ -138,7 +143,7 @@
   </main>
 
   <footer class="bund">
-    <p>Siden er under opbygning. Kornpriserne er rigtige. Gødning og maskiner viser testtal, indtil de rigtige tal er lagt ind.</p>
+    <p>Siden er under opbygning. Priserne på korn og såsæd er rigtige. Gødning og maskiner viser testtal, indtil de rigtige tal er lagt ind.</p>
   </footer>
 </body>
 </html>

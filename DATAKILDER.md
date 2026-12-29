@@ -8,6 +8,7 @@ Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet ri
 |------|-------|-----------|----------------------|--------|
 | Korn, måned | Danmarks Statistik, LPRIS10 | Månedligt, ca. 1½ måned bagud | Ja, med kildeangivelse | Ja |
 | Korn, uge | EU's Agri-food Data Portal | Ugentligt, ca. 1-2 uger bagud | Ja, med kildeangivelse | Ja |
+| Såsæd | Danmarks Statistik, LPRIS38 | Årligt, i april | Ja, med kildeangivelse | Ja |
 | Gødning, Danmark | Danmarks Statistik, LPRIS38 og LPRIS22 | Årligt (pris) og kvartalsvis (indeks) | Ja, med kildeangivelse | Ja |
 | Gødning, EU | EU's Agri-food Data Portal | Månedligt | Ja, med kildeangivelse | Ja |
 | Brugte maskiner | **Ingen fri kilde til rigtige priser fundet** | - | Mascus: nej. Klaravik: spørg først | - |
@@ -35,11 +36,18 @@ Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet ri
 - Pas på: prisen er tekst med komma (`€211,30`), og `€,00` skal behandles som manglende tal. Svaret havde flere uger, end ét år kan indeholde, så filtrér selv på dato.
 - Browseren må ikke hente direkte (ingen CORS). Tallene skal hentes med et script og gemmes i `data/`.
 
+## Såsæd
+
+- Tabel: https://www.statistikbanken.dk/lpris38. Samme API som LPRIS10, `ENHED` = `320`.
+- Årlige priser 2020-2025 i kr. pr. 100 kg. De seneste to år er foreløbige. Der findes ingen månedspriser i tabellen.
+- Koder i `PRODUKT`: 1380 vinterhvede, 1385 vårhvede, 1390 vinterrug, 1392 hybridrug, 1395 vinterbyg, 1400 vårbyg, 1405 havre, 1410 majs, 1420 ærter, 1425 raps.
+- Ikke vist på siden: 1430-1445 kløver og græsfrø, og 1450 roefrø (kr. pr. unit, en anden enhed).
+
 ## Gødning
 
 ### Danmarks Statistik
 - LPRIS38: årlige priser i kr. Nye produktgrupper fra 2025, så 2025 kan ikke sammenlignes direkte med tidligere år. Koder fra 2025: 1486 N, 1488 NS 27 %, 1492 NS 24-26 %, 1494 flydende, 1496 P, 1498 K, 1506 NPK. Enheden står ikke på de nye grupper (de gamle er kr. pr. 100 kg). Tjek det i opgave 2.2.
-- LPRIS22: kvartalsvist prisindeks fra 2020 (2020 = 100). Koder: 0375 gødning i alt, 0385 kvælstof, 0395 kalium, 0415 NPK. Gødning i alt lå på 174 i 3. kvartal 2026.
+- LPRIS22: kvartalsvist prisindeks fra 2020 (2020 = 100). Koder: 0375 gødning i alt, 0385 kvælstof, 0395 kalium, 0415 NPK. Gødning i alt lå på 174 i 3. kvartal 2026. **Databrud:** ny metode fra 1. januar 2025, så tal fra 2025 og frem kan ikke sammenlignes direkte med tidligere år. Det skal fremgå af siden.
 
 ### EU, månedspriser
 - API: `https://api.tech.ec.europa.eu/agrifood/api/fertiliser/prices?years=2026` (ingen nøgle, ingen CORS)

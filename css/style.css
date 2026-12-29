@@ -200,6 +200,8 @@ h1 {
   padding: clamp(1.5rem, 3.5vw, 3rem) var(--kant) clamp(2.5rem, 5vw, 4rem);
 }
 h2 { font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.05; }
+h3 { margin: 0 0 1.25rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--skrift); color: var(--hegn); }
+.graf ~ h3 { margin-top: 3rem; }
 .intro { max-width: 40rem; margin: .75rem 0 0; font-size: 1.15rem; }
 .graf-plads {
   display: grid;
