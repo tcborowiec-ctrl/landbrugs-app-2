@@ -83,7 +83,7 @@ Billeder: brug egne billeder eller billeder med fri licens. Tag dem ikke fra ann
 - Nationale mål: 250.000 ha ny skov, 140.000 ha lavbund mv. og 12.776 ton mindre kvælstof.
 - Eksempel, 4. kvartal 2026 (ikke afsluttet): 155 projekter er anlagt.
 - Tallene under "Så langt er vi" er regnet ud fra `municipality`: læg `nitrogenReductionT`, `extractionEffortHa` og `afforestationEffortHa` sammen for alle projekter i alle kommuner, delt efter `projectStatus` (6 = forundersøgelse, 10 = etablering, 15 = anlagt). 29. december 2026: skov 0 / 2.927 / 776 ha, lavbund 87.114 / 28.278 / 735 ha, kvælstof 7.247 / 739 / 35 ton. Antal projekter pr. status passer med `history` (1.067 / 906 / 155). Permanent ekstensivering (ca. 52 ton kvælstof) er ikke talt med.
-- Pas på: vi fandt hverken dokumentation eller vilkår for API'et. Det kan ændre sig uden varsel. Spørg styrelsen, før siden lægges på nettet (opgave 3.2).
+- Pas på: vi fandt hverken dokumentation eller vilkår for API'et. Det kan ændre sig uden varsel. Ejeren har 29. december 2026 valgt at vise tallene med kilde, selv om vilkårene er uklare. Siger styrelsen nej, skal tallene fjernes.
 
 ### Tekst
 - Ministeriet hedder nu Ministeriet for Natur og Dyrevelfærd. Overblik: https://www.mndv.dk/groent-danmark/om-den-groenne-trepart

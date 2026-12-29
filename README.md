@@ -9,6 +9,8 @@ En hjemmeside, der giver hurtigt indblik i:
 
 Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-menuer.
 
+**Se siden:** https://tcborowiec-ctrl.github.io/landbrugs-app-2/
+
 **Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Tallene opdateres med et dobbeltklik, se "Opdater tallene".
 
 ## Teknik
@@ -53,7 +55,7 @@ Findes nu:
 1. Dobbeltklik på `Opdater tal.cmd`. Den kræver internet og tager normalt under et minut.
 2. Læs, hvad der står i vinduet. Grønt betyder, at tallene er hentet og kontrolleret. Rødt betyder, at de gamle tal er beholdt.
 3. Åbn siden, eller tryk F5.
-4. Bed en AI-model om at "gemme de nye tal på GitHub". Startfilen gemmer kun på din egen pc.
+4. Bed en AI-model om at "gemme de nye tal på GitHub". Startfilen gemmer kun på din egen pc. Når tallene er på GitHub, kommer de på hjemmesiden efter et par minutter.
 
 Gør det fx én gang om måneden. Kornpriser og EU's gødningspriser kommer hver måned, de danske indeks for gødning og maskiner hvert kvartal, og såsæd i april.
 
@@ -71,6 +73,14 @@ Til AI-modeller: Scriptet er `vaerktoejer/opdater.ps1`. En ny vare skal tilføje
 3. Sæt grafen ind i `index.html` med `<div class="graf" data-graf="korn"></div>`, hvor `korn` er navnet på dine data.
 
 Tallene gemmes som JavaScript-filer, så siden kan åbnes uden en server.
+
+## Siden på nettet
+
+Siden ligger på GitHub Pages og kan ses af alle. Alt, der pushes til main, kommer automatisk på nettet efter et par minutter, så test først.
+
+Projektet på GitHub er også offentligt. Alle kan læse koden, roadmappen og historikken. Skriv derfor aldrig private oplysninger i filer eller commit-tekster.
+
+Sådan tages siden af nettet: Åbn projektet på GitHub, vælg Settings og derefter Pages, og vælg "Unpublish site". Projektet gøres privat igen under Settings, General, "Change visibility".
 
 ## Samarbejde
 
