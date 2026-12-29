@@ -10,6 +10,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous" defer></script>
   <script src="data/korn.js" defer></script>
   <script src="data/saasaed.js" defer></script>
+  <script src="data/goedning-eu.js" defer></script>
+  <script src="data/goedning-dk.js" defer></script>
   <script src="data/testdata.js" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/graf.js" defer></script>
@@ -92,12 +94,15 @@
         </div>
       </div>
       <div class="emne-indhold">
-        <!-- Opgave 2.2: grafen bruger testtal, indtil rigtige tal er lagt ind -->
-        <div class="graf" data-graf="goedning"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
+        <!-- Rigtige tal fra data/goedning-eu.js -->
+        <h3>Pris i EU</h3>
+        <div class="graf" data-graf="goedningEU"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
+        <!-- Rigtige tal fra data/goedning-dk.js -->
+        <h3>Prisudvikling i Danmark</h3>
+        <div class="graf" data-graf="goedningDK"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
         <dl class="fakta">
-          <div><dt>Du kan vælge</dt><dd>Gødningstype</dd></div>
+          <div><dt>Du kan vælge</dt><dd>Gødningstype og periode</dd></div>
           <div><dt>Opdateres</dt><dd>EU hver måned, Danmark hvert kvartal</dd></div>
-          <div><dt>Kilde</dt><dd><a href="https://agridata.ec.europa.eu/">Europa-Kommissionen</a> og <a href="https://www.statistikbanken.dk/lpris22">Danmarks Statistik</a></dd></div>
         </dl>
       </div>
     </section>
@@ -143,7 +148,7 @@
   </main>
 
   <footer class="bund">
-    <p>Siden er under opbygning. Priserne på korn og såsæd er rigtige. Gødning og maskiner viser testtal, indtil de rigtige tal er lagt ind.</p>
+    <p>Siden er under opbygning. Brugte maskiner viser testtal, indtil de rigtige tal er lagt ind.</p>
   </footer>
 </body>
 </html>

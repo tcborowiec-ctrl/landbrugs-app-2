@@ -79,6 +79,31 @@
     }
   };
 
+  // Stiplet streg, hvor kilden har skiftet metode
+  const metodebrud = {
+    id: 'metodebrud',
+    beforeDatasetsDraw(chart, _args, indstilling) {
+      const i = indstilling.indeks;
+      if (!(i > 0)) return;
+      const { ctx, chartArea: a, scales } = chart;
+      const x = (scales.x.getPixelForValue(i - 1) + scales.x.getPixelForValue(i)) / 2;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(20, 36, 29, .6)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(x, a.top);
+      ctx.lineTo(x, a.bottom);
+      ctx.stroke();
+      ctx.fillStyle = css(document.documentElement, '--blaek');
+      ctx.font = '14px ' + css(document.documentElement, '--broed');
+      ctx.textBaseline = 'top';
+      const tilHoejre = x + 90 < a.right;
+      ctx.textAlign = tilHoejre ? 'left' : 'right';
+      ctx.fillText('Ny metode', x + (tilHoejre ? 8 : -8), a.top + 2);
+      ctx.restore();
+    }
+  };
+
   function lavGraf(boks) {
     const noegle = boks.dataset.graf;
     const data = (window.LANDBRUGSDATA || {})[noegle];
@@ -144,8 +169,8 @@
       const kilde = lav('p', 'graf-note');
       const link = lav('a', '', data.kilde.navn);
       link.href = data.kilde.url;
-      kilde.append('Kilde: ', link, '. Offentliggjort ' + datoNavn(data.offentliggjort) +
-        ', hentet ' + datoNavn(data.hentet) + '. ' + (data.note || ''));
+      kilde.append('Kilde: ', link, '. ' + (data.offentliggjort ? 'Offentliggjort ' + datoNavn(data.offentliggjort) + ', hentet ' : 'Hentet ') +
+        datoNavn(data.hentet) + '. ' + (data.note || ''));
       boks.append(kilde);
     }
 
@@ -173,6 +198,10 @@
             borderColor: farve,
             borderWidth: 2.5,
             borderJoinStyle: 'round',
+            // Forbind ikke tal på tværs af et metodeskift
+            segment: {
+              borderColor: (s) => (s.p1DataIndex === s.chart.options.plugins.metodebrud.indeks ? 'transparent' : undefined)
+            },
             borderCapStyle: 'round',
             pointRadius: prik,
             pointHoverRadius: 6,
@@ -208,6 +237,7 @@
           plugins: {
             legend: { display: false },
             vandmaerke: { vis: Boolean(data.test) },
+            metodebrud: { indeks: -1 },
             tooltip: {
               displayColors: false,
               backgroundColor: css(boks, '--hegn'),
@@ -218,7 +248,7 @@
             }
           }
         },
-        plugins: [sigtelinje, vandmaerke]
+        plugins: [sigtelinje, vandmaerke, metodebrud]
       });
       // Grafen har ingen størrelse, mens emnet er skjult. Mål igen, når der skiftes emne.
       // menu.js skal indlæses før denne fil, så emnet er synligt, når der måles.
@@ -246,7 +276,8 @@
         ' ' + data.enhed + ', ' + periodeNavn(nyPeriode, true)
       );
       const foer = medTal.find(([p]) => p === traekAarFra(nyPeriode, 1));
-      if (foer && foer[1] !== 0) {
+      const overBrud = foer && data.brud && foer[0] < data.brud && nyPeriode >= data.brud;
+      if (foer && foer[1] !== 0 && !overBrud) {
         const pct = Math.round((nyVaerdi / foer[1] - 1) * 1000) / 10;
         const retning = pct > 0 ? 'Steget ' : 'Faldet ';
         aendring.textContent = (pct === 0 ? 'Uændret' : retning + talformat.format(Math.abs(pct)) + ' %') + ' på et år';
@@ -267,6 +298,7 @@
       }));
 
       if (chart) {
+        chart.options.plugins.metodebrud.indeks = data.brud ? punkter.findIndex(([p]) => p === data.brud) : -1;
         chart.data.labels = punkter.map(([p]) => periodeNavn(p, false));
         chart.data.datasets[0].data = punkter.map(([, v]) => v);
         chart.options.plugins.tooltip.callbacks = {

@@ -52,9 +52,11 @@ Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet ri
 ### EU, månedspriser
 - API: `https://api.tech.ec.europa.eu/agrifood/api/fertiliser/prices?years=2026` (ingen nøgle, ingen CORS)
 - Periode: 2019 til november 2026. Kun kvælstof (N), fosfor (P) og kalium (K), og kun for EU samlet, ikke Danmark.
-- Enhed: euro pr. ton. Det er ikke afklaret, om det er pr. ton vare eller pr. ton næringsstof. Tjek det i opgave 2.2, før tallene vises.
+- Enhed: euro pr. ton. Prisen er pr. ton vare, ikke pr. ton rent næringsstof. EU beskriver tallene som priser på almindelige gødningsprodukter, samlet efter næringsstof (https://agridata.ec.europa.eu/extensions/API_Documentation/fertiliser.html), men skriver ikke direkte "pr. ton vare". Vi har konkluderet det ved at sammenligne med EU's produktpriser for september-november 2023: urea 439, DAP 618 og MOP 417 euro pr. ton mod API'ets N 375, P 548-598 og K 405-418.
 
-**Forslag:** Vis EU's månedspriser som graf og det danske indeks ved siden af. Skriv tydeligt, hvad der er EU, og hvad der er Danmark.
+**Vist på siden (opgave 2.2):** Begge dele i hver sin graf. LPRIS38 er ikke vist, fordi de nye gødningsgrupper kun har ét år.
+
+**Oprindeligt forslag:** Vis EU's månedspriser som graf og det danske indeks ved siden af. Skriv tydeligt, hvad der er EU, og hvad der er Danmark.
 
 ## Brugte maskiner
 

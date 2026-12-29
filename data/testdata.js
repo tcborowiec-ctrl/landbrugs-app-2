@@ -1,5 +1,5 @@
 // TESTDATA: alle tal i denne fil er opdigtede og beregnet med en formel.
-// Filen slettes, når opgave 2.2 og 2.3 har lagt rigtige tal ind.
+// Filen slettes, når opgave 2.3 har lagt rigtige tal ind.
 //
 // Sådan ser data for ét emne ud (samme format til rigtige tal, men uden "test: true"):
 //   window.LANDBRUGSDATA.korn = {
@@ -7,8 +7,9 @@
 //     enhed: 'kr. pr. 100 kg',
 //     valgNavn: 'Kornsort',            // teksten over den første dropdown
 //     kilde: { navn: '...', url: 'https://...' },   // udelades for testtal
-//     offentliggjort: '2026-12-15',    // skal med, når der er en kilde
+//     offentliggjort: '2026-12-15',    // udelades, hvis kilden ikke oplyser den
 //     hentet: '2026-12-29',
+//     brud: '2025K1',                  // valgfri: første periode med ny metode
 //     note: '...',                     // valgfri tekst om alle tal
 //     varer: [
 //       { id: 'hvede', navn: 'Hvede', punkter: [['2026-09', 142], ['2026-10', 151]] }   // og evt. note: '...'
@@ -19,10 +20,6 @@
 window.LANDBRUGSDATA = window.LANDBRUGSDATA || {};
 
 (function () {
-  function maaneder(fraAar, antal) {
-    return Array.from({ length: antal }, (_, i) =>
-      (fraAar + Math.floor(i / 12)) + '-' + String((i % 12) + 1).padStart(2, '0'));
-  }
   function kvartaler(fraAar, antal) {
     return Array.from({ length: antal }, (_, i) =>
       (fraAar + Math.floor(i / 4)) + 'K' + ((i % 4) + 1));
@@ -35,19 +32,7 @@ window.LANDBRUGSDATA = window.LANDBRUGSDATA || {};
     ]);
   }
 
-  const md = maaneder(2019, 96);
   const kv = kvartaler(2020, 27);
-
-  window.LANDBRUGSDATA.goedning = {
-    test: true,
-    enhed: 'euro pr. ton',
-    valgNavn: 'Gødningstype',
-    varer: [
-      { id: 'n', navn: 'Kvælstof (testtal)', punkter: opdigt(md, 400, 90, 1, 1) },
-      { id: 'p', navn: 'Fosfor (testtal)', punkter: opdigt(md, 600, 70, 0.5, 3) },
-      { id: 'k', navn: 'Kalium (testtal)', punkter: opdigt(md, 300, 40, 0.8, 5) }
-    ]
-  };
 
   window.LANDBRUGSDATA.maskiner = {
     test: true,

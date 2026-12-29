@@ -9,7 +9,7 @@ En hjemmeside, der giver hurtigt indblik i:
 
 Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-menuer.
 
-**Status:** Forside, menu, graf og dropdowns virker. Priserne på korn og såsæd er rigtige. **Gødning og maskiner viser opdigtede testtal**, indtil opgave 2.2 og 2.3 er lavet.
+**Status:** Forside, menu, graf og dropdowns virker. Tallene for korn, såsæd og gødning er rigtige. **Brugte maskiner viser opdigtede testtal**, indtil opgave 2.3 er lavet.
 
 ## Teknik
 
@@ -40,6 +40,8 @@ Findes nu:
 | `js/graf.js` | Fælles graf med dropdowns, nøgletal og tabel til alle emner |
 | `data/korn.js` | Kornpriser fra Danmarks Statistik, januar 2005 til oktober 2026 |
 | `data/saasaed.js` | Såsædspriser fra Danmarks Statistik, årligt 2020-2025 |
+| `data/goedning-eu.js` | Gødningspriser i EU, månedligt fra januar 2019 |
+| `data/goedning-dk.js` | Dansk prisindeks for gødning, kvartalsvist fra 2020 |
 | `data/testdata.js` | Opdigtede testtal og en beskrivelse af dataformatet |
 | `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
 
