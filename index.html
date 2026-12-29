@@ -13,6 +13,7 @@
   <script src="data/goedning-eu.js" defer></script>
   <script src="data/goedning-dk.js" defer></script>
   <script src="data/maskiner.js" defer></script>
+  <script src="data/trepart.js" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/graf.js" defer></script>
 </head>
@@ -155,21 +156,68 @@
           <p class="intro">Forstå aftalen om mere skov, renere vand og en CO2e-afgift på husdyr.</p>
         </div>
       </div>
-      <div class="emne-indhold">
-        <!-- Opgave 2.4: forklaring, datoer og tal skal ind i denne boks -->
-        <div class="graf-plads"><p>Her kommer datoer og tal for aftalen. De er ikke lagt ind endnu.</p></div>
-        <dl class="fakta">
-          <div><dt>Du kan se</dt><dd>Aftalen, vigtige datoer og status</dd></div>
-          <div><dt>Opdateres</dt><dd>Når der er nyt</dd></div>
-          <div><dt>Kilde</dt><dd><a href="https://mgtp.dk/groent-danmark/om-den-groenne-trepart">Ministeriet for Grøn Trepart</a> og <a href="https://mars.sgav.dk/">MARS</a></dd></div>
-        </dl>
+      <div class="emne-indhold trepart-tekst">
+        <h3>Kort fortalt</h3>
+        <p>Den grønne trepart er en aftale mellem den daværende regering, landbruget, Danmarks Naturfredningsforening, fagforeninger, industrien og kommunerne. Noget af landbrugsjorden skal blive til skov og natur, og landbruget skal udlede mindre kvælstof og mindre CO2e.</p>
+        <p class="kildelinje">Kilde: <a href="https://www.mndv.dk/groent-danmark/om-den-groenne-trepart">Ministeriet for Natur og Dyrevelfærd</a>. Læs <a href="https://www.mndv.dk/Media/638785917985994718/aftale-om-et-groent-danmark.pdf">aftalen fra juni 2024</a> og <a href="https://www.mndv.dk/Media/638785917786254152/aftale_om_implementering_af_et_groent_danmark_endelig.pdf">den politiske aftale fra november 2024</a> (pdf).</p>
+
+        <!-- Rigtige tal fra MARS, hentet 29. december 2026. Sådan er de regnet ud: se DATAKILDER.md -->
+        <h3>Så langt er vi</h3>
+        <div class="maal">
+          <h4>Ny skov</h4>
+          <p>Mål: 250.000 hektar frem mod 2045</p>
+          <div class="maal-bjaelke" aria-hidden="true"><span class="anlagt" style="width:.31%"></span><span class="godkendt" style="width:1.17%"></span></div>
+          <p><strong>776 hektar er anlagt.</strong> Yderligere 2.927 hektar er godkendt. Tilsammen er det 1,5 % af målet.</p>
+        </div>
+        <div class="maal">
+          <h4>Lavbundsjord taget ud af drift</h4>
+          <p>Mål: 140.000 hektar frem mod 2030</p>
+          <div class="maal-bjaelke" aria-hidden="true"><span class="anlagt" style="width:.53%"></span><span class="godkendt" style="width:82.42%"></span></div>
+          <p><strong>735 hektar er anlagt.</strong> Yderligere 115.392 hektar er godkendt, de fleste kun til forundersøgelse. Tilsammen er det 83 % af målet.</p>
+        </div>
+        <div class="maal">
+          <h4>Mindre kvælstof til vandmiljøet</h4>
+          <p>Mål: 12.776 ton mindre. En del af det skal nås med nye regler for markerne.</p>
+          <div class="maal-bjaelke" aria-hidden="true"><span class="anlagt" style="width:.27%"></span><span class="godkendt" style="width:62.51%"></span></div>
+          <p><strong>35 ton er nået med anlagte projekter.</strong> Yderligere 7.986 ton ventes fra godkendte projekter, de fleste kun godkendt til forundersøgelse. Tilsammen er det 63 % af målet.</p>
+        </div>
+        <p class="maal-forklaring"><span class="maal-prik anlagt"></span>Anlagt <span class="maal-prik godkendt"></span>Godkendt, men ikke anlagt</p>
+        <p class="kildelinje">Kilde: <a href="https://mars.sgav.dk/">MARS, Styrelsen for Grøn Arealomlægning og Vandmiljø</a>. Hentet 29. december 2026. "Godkendt" er projekter med tilsagn til forundersøgelse eller etablering. Nogle af dem bliver måske aldrig til noget. Vi har selv lagt kommunernes tal sammen og regnet procenterne ud.</p>
+
+        <!-- Rigtige tal fra data/trepart.js -->
+        <h3>Antal projekter</h3>
+        <div class="graf" data-graf="trepart"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
+
+        <h3>Vigtige datoer</h3>
+        <ol class="datoer">
+          <li><strong>24. juni 2024</strong><span>Regeringen og organisationerne indgår aftalen om et grønt Danmark.</span></li>
+          <li><strong>18. november 2024</strong><span>Et flertal i Folketinget aftaler, hvordan den skal føres ud i livet.</span></li>
+          <li><strong>3. september 2026</strong><span>Folketinget vedtager <a href="https://www.retsinformation.dk/eli/lta/2026/759">gødskningsloven</a> med 119 stemmer mod 34.</span></li>
+          <li><strong>1. januar 2027</strong><span>Gødskningsloven træder i kraft. Reglerne tager nu udgangspunkt i, hvor meget kvælstof der udledes. De gamle regler gælder stadig for planperioden 2026-2027.</span></li>
+          <li><strong>2030</strong><span>CO2e-afgiften på husdyr skal efter aftalen begynde. Målet for lavbundsjord skal være nået.</span></li>
+          <li><strong>2032</strong><span>Afgiftens sats og bundfradrag bliver vurderet igen.</span></li>
+          <li><strong>2045</strong><span>Målet for ny skov skal være nået.</span></li>
+        </ol>
+        <p class="kildelinje">Kilde: Ministeriet for Natur og Dyrevelfærd om <a href="https://www.mndv.dk/arbejdsomraader/kvaelstofregulering/ny-reguleringsmodel-for-kvaelstof">kvælstof</a>, <a href="https://www.mndv.dk/arbejdsomraader/co2-afgift/co2e-afgift-paa-landbruget">CO2e-afgift</a>, <a href="https://www.mndv.dk/arbejdsomraader/arealomlaegning/udtagning-af-lavbundsjorder">lavbundsjord</a> og <a href="https://www.mndv.dk/arbejdsomraader/arealomlaegning/skove-og-skovbrug">skov</a>, samt Retsinformation og Folketinget.</p>
+
+        <h3>CO2e-afgift på husdyr</h3>
+        <p><strong>Afgiften er aftalt, men ikke vedtaget ved lov.</strong> Vi fandt intet lovforslag om den hos Folketinget den 29. december 2026. Pengene skal efter aftalen føres tilbage til landbruget som støtte til grøn omstilling.</p>
+        <table class="satser">
+          <caption>Aftalt afgift i kr. pr. ton CO2e (2022-priser)</caption>
+          <thead><tr><th scope="col">År</th><th scope="col">Sats</th><th scope="col">Efter 60 % bundfradrag</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2030</th><td>300</td><td>120</td></tr>
+            <tr><th scope="row">2035</th><td>750</td><td>300</td></tr>
+          </tbody>
+        </table>
+        <p class="kildelinje">Kilde: <a href="https://www.mndv.dk/Media/638785917985994718/aftale-om-et-groent-danmark.pdf">Aftale om et Grønt Danmark</a> (pdf). Den aftalte afgift omfatter også lavbundsjord og landbrugskalk. De satser er ikke vist her.</p>
       </div>
     </section>
 
   </main>
 
   <footer class="bund">
-    <p>Tallene kommer fra offentlige kilder. Kilden står ved hver graf. Siden er under opbygning, og grøn trepart mangler endnu.</p>
+    <p>Tallene kommer fra offentlige kilder. Kilden står ved tallene.</p>
   </footer>
 </body>
 </html>

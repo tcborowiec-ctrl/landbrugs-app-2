@@ -82,14 +82,16 @@ Billeder: brug egne billeder eller billeder med fri licens. Tag dem ikke fra ann
 - Udvikling: `https://mars.sgav.dk/api/status/projects/history?fromYear=2025&fromQuarter=1&toYear=2026&toQuarter=4`. Tal findes fra 3. kvartal 2025.
 - Nationale mål: 250.000 ha ny skov, 140.000 ha lavbund mv. og 12.776 ton mindre kvælstof.
 - Eksempel, 4. kvartal 2026 (ikke afsluttet): 155 projekter er anlagt.
+- Tallene under "Så langt er vi" er regnet ud fra `municipality`: læg `nitrogenReductionT`, `extractionEffortHa` og `afforestationEffortHa` sammen for alle projekter i alle kommuner, delt efter `projectStatus` (6 = forundersøgelse, 10 = etablering, 15 = anlagt). 29. december 2026: skov 0 / 2.927 / 776 ha, lavbund 87.114 / 28.278 / 735 ha, kvælstof 7.247 / 739 / 35 ton. Antal projekter pr. status passer med `history` (1.067 / 906 / 155). Permanent ekstensivering (ca. 52 ton kvælstof) er ikke talt med.
 - Pas på: vi fandt hverken dokumentation eller vilkår for API'et. Det kan ændre sig uden varsel. Spørg styrelsen, før siden lægges på nettet (opgave 3.2).
 
 ### Tekst
-- Overblik: https://mgtp.dk/groent-danmark/om-den-groenne-trepart
-- Aftalen, juni 2024: https://oem.dk/media/10040/aftale-om-et-groent-danmark-24-juni-2024-a.pdf
-- Implementering, november 2024: https://regeringen.dk/media/13526/aftale-om-implementering-af-et-groent-danmark.pdf
+- Ministeriet hedder nu Ministeriet for Natur og Dyrevelfærd. Overblik: https://www.mndv.dk/groent-danmark/om-den-groenne-trepart
+- Aftalen, juni 2024: https://www.mndv.dk/Media/638785917985994718/aftale-om-et-groent-danmark.pdf
+- Implementering, november 2024: https://www.mndv.dk/Media/638785917786254152/aftale_om_implementering_af_et_groent_danmark_endelig.pdf
 - CO2e-afgift på husdyr ifølge aftalen: 300 kr. pr. ton i 2030, stigende til 750 kr. i 2035. Med 60 % bundfradrag svarer det til 120 og 300 kr. (2022-priser).
-- Afgiften er **aftalt, men vi fandt ingen vedtaget lov**. Ifølge https://gransk.nu/landbrug/ var der intet lovforslag pr. 28. oktober 2026. Tjek ft.dk igen i opgave 2.4.
+- Afgiften er **aftalt, men vi fandt ingen vedtaget lov**. Ifølge https://gransk.nu/landbrug/ var der intet lovforslag pr. 28. oktober 2026. Tjekket igen 29. december 2026 i Folketingets åbne data (https://oda.ft.dk): intet lovforslag i 2026-27 med husdyrafgiften i titlen.
+- Gødskningsloven (L 5) blev vedtaget 3. september 2026 og er lov nr. 759 af 8. september 2026. Den træder i kraft 1. januar 2027 (§ 57), men gælder ikke for planperioden 2026-2027. Se https://www.retsinformation.dk/eli/lta/2026/759
 
 ## Sådan angiver vi kilden
 

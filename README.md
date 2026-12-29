@@ -9,7 +9,7 @@ En hjemmeside, der giver hurtigt indblik i:
 
 Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-menuer.
 
-**Status:** Forside, menu, graf og dropdowns virker. Tallene for korn, såsæd, gødning og maskiner er rigtige. Maskintallene er et prisindeks, ikke brugtpriser. Grøn trepart mangler (opgave 2.4).
+**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Tallene opdaterer ikke sig selv endnu (opgave 3.1).
 
 ## Teknik
 
@@ -43,6 +43,7 @@ Findes nu:
 | `data/goedning-eu.js` | Gødningspriser i EU, månedligt fra januar 2019 |
 | `data/goedning-dk.js` | Dansk prisindeks for gødning, kvartalsvist fra 2020 |
 | `data/maskiner.js` | Prisindeks for maskiner fra Danmarks Statistik, kvartalsvist fra 2020 |
+| `data/trepart.js` | Antal projekter i grøn trepart fra MARS. Mål, hektar og datoer står direkte i `index.html` |
 | `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
 
 ## Sådan lægger du rigtige tal ind
