@@ -40,6 +40,7 @@ Findes nu:
 | `css/style.css` | Farver, skrift og layout |
 | `js/menu.js` | Dropdown-menuen, og hvilket emne der vises |
 | `js/graf.js` | Fælles graf med dropdowns, nøgletal og tabel til alle emner |
+| `js/tilbud.js` | Felt til egne tilbud på korn og NPK. Gemmes kun i brugerens browser |
 | `data/korn-gaard.js` | Salgspris på korn og raps ab gård fra Danmarks Statistik, månedligt fra januar 2025 |
 | `data/korn.js` | Kornpriser fra Danmarks Statistik, januar 2005 til oktober 2026 |
 | `data/saasaed.js` | Såsædspriser fra Danmarks Statistik, årligt 2020-2025 |
@@ -67,6 +68,12 @@ Det her skal rettes i hånden, fordi det ikke er tal fra en database:
 - traktorsøgningen (mærker, pris og årgang står i linkene i `index.html`)
 
 Til AI-modeller: Scriptet er `vaerktoejer/opdater.ps1`. En ny vare skal tilføjes både i datafilen og i scriptets liste med koder. Test på en kopi med `-Rod <mappe>`.
+
+## Dine egne tilbud
+
+Øverst under Korn og Gødning kan du skrive de tilbud, du får. Siden viser det nyeste tilbud, og om prisen er steget eller faldet siden det forrige.
+
+Tilbuddene gemmes kun i den browser, du bruger. De kommer ikke på GitHub, og de følger ikke med fra telefon til computer. De forsvinder, hvis du rydder browserens data.
 
 ## Sådan tilføjer du en ny graf
 

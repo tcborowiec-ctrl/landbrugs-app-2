@@ -237,6 +237,53 @@ h3 { margin: 0 0 1.25rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--skrift
 .graf-tabel thead th { position: sticky; top: 0; background: var(--hvid); font-weight: 600; }
 .graf-tabel td, .graf-tabel thead th:last-child { text-align: right; }
 
+/* Egne tilbud (js/tilbud.js) */
+.tilbud { border-bottom: 8px solid var(--farve); padding-bottom: 1.25rem; }
+.tilbud p { margin: 0; }
+.tilbud-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.25rem; align-items: end; }
+.felt label { display: block; margin-bottom: .3rem; font: 600 1.0625rem/1.3 var(--skrift); color: var(--hegn); }
+.felt input, .felt select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: .4rem .7rem;
+  border: 2px solid var(--hegn);
+  border-radius: 6px;
+  background: var(--hvid);
+  color: var(--blaek);
+  font: 1.0625rem/1.3 var(--broed);
+}
+.felt [aria-invalid] { border-color: var(--roed); }
+.knap {
+  min-height: 2.9rem;
+  padding: .4rem 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--hegn);
+  color: var(--hvid);
+  font: 600 1.0625rem/1.2 var(--skrift);
+  cursor: pointer;
+}
+.knap-lille {
+  min-height: 2.75rem;
+  padding: .3rem .9rem;
+  border: 2px solid var(--hegn);
+  border-radius: 6px;
+  background: var(--hvid);
+  color: var(--blaek);
+  font: 1rem/1.2 var(--broed);
+  cursor: pointer;
+}
+.tilbud-besked { min-height: 1.55em; padding-top: .75rem; font-weight: 600; }
+.tilbud-besked.fejl { color: var(--roed); }
+.tilbud-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.75rem 2rem; margin: 1.25rem 0; }
+.tilbud-pris strong { font: 700 2.25rem/1.1 var(--skrift); color: var(--hegn); }
+.tilbud-retning { font-weight: 600; }
+.tilbud summary { display: inline-block; padding: .6rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.tilbud ul { list-style: none; margin: 0; padding: 0; }
+.tilbud li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid rgb(20 36 29 / .18); }
+.tilbud li span { min-width: 0; overflow-wrap: anywhere; }
+.tilbud .tilbud-note { max-width: 46rem; font-size: .9375rem; }
+
 /* Links til maskiner til salg */
 .soegning { max-width: 46rem; margin: 0 0 1rem; }
 h4 { margin: 0 0 .5rem; font: 600 1.25rem/1.3 var(--skrift); color: var(--hegn); }

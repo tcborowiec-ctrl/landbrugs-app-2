@@ -40,6 +40,7 @@ Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet ri
 
 ### Daglige priser (opgave 4.2)
 - Vi fandt ingen fri, daglig kilde til den pris, landmanden får, eller til NPK. Undersøgt 29. december 2026.
+- **Beslutning (ejeren, 29. december 2026):** Ejeren skriver selv sine tilbud i et felt på siden.
 - DLG viser børspriser (MATIF) på hvede og raps på https://www.dlg.dk/Marken/afgroeder. Det er ikke afregningspriser, og vi har ikke undersøgt, om de må gengives.
 
 ### EU, ugepriser (supplement)
