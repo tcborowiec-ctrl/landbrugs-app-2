@@ -31,6 +31,7 @@ Findes nu:
 | `AGENTS.md` | Regler for alle AI-modeller |
 | `CLAUDE.md` | Henviser Claude Code til `AGENTS.md` |
 | `ROADMAP.md` | Opgaver og status |
+| `DATAKILDER.md` | Hvor tallene kommer fra, og hvordan de må bruges |
 | `AI-opsaetning.md` | Den oprindelige startprompt. Reglerne i `AGENTS.md` er de gældende |
 | `.gitignore` | Filer, der ikke må komme på GitHub |
 

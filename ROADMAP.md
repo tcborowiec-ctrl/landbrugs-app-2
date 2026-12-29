@@ -4,12 +4,12 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 
 | Nr. | Opgave | Færdig når | Status | Model | Branch | Note |
 |-----|--------|------------|--------|-------|--------|------|
-| 1.1 | Find datakilder til alle fire emner | Hvert emne har en kilde, og det er noteret, om vi må bruge tallene, og hvor tit de opdateres | I gang | Claude Code | main | |
+| 1.1 | Find datakilder til alle fire emner | Hvert emne har en kilde, og det er noteret, om vi må bruge tallene, og hvor tit de opdateres | Færdig | Claude Code | main | Se `DATAKILDER.md`. Ingen fri kilde til rigtige brugtpriser, kun prisindeks |
 | 1.2 | Byg forsiden med menu og design | Siden åbner i browseren og ser godt ud på mobil og computer | Klar | | | |
 | 1.3 | Lav fælles graf og dropdown med testdata | Grafen skifter, når man vælger noget andet, og testdata er tydeligt mærket | Klar | | | Efter 1.2 |
 | 2.1 | Kornpriser | Man kan vælge kornsort og periode og se rigtige priser med kilde og dato | Klar | | | Efter 1.1 og 1.3 |
 | 2.2 | Gødningspriser | Man kan vælge gødningstype og se rigtige priser med kilde og dato | Klar | | | Efter 1.1 og 1.3 |
-| 2.3 | Brugte maskiner | Man kan vælge maskintype og se prisniveau og billede, som vi må bruge | Klar | | | Efter 1.1 og 1.3. Tjek salgssiders regler mod kopiering |
+| 2.3 | Brugte maskiner | Man kan vælge maskintype og se prisniveau og billede, som vi må bruge | Klar | | | Efter 1.1 og 1.3. Ejeren skal først vælge vej, se `DATAKILDER.md`. Mascus må ikke kopieres |
 | 2.4 | Grøn trepart | Siden forklarer kort aftalen, vigtige datoer og tal med links til kilder | Klar | | | Efter 1.1 og 1.2 |
 | 3.1 | Gør det nemt at opdatere tallene | Nye tal kan lægges ind efter en kort vejledning eller hentes automatisk | Klar | | | Efter 2.1-2.3 |
 | 3.2 | Læg siden på nettet | Siden kan åbnes på telefonen via et link, og ejeren har godkendt, hvem der kan se den | Klar | | | Spørg ejeren før udgivelse |

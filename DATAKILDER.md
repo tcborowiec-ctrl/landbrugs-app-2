@@ -1,0 +1,87 @@
+# Datakilder
+
+Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet rigtige tal fra kilden.
+
+## Overblik
+
+| Emne | Kilde | Opdateres | Må vi bruge tallene? | Testet |
+|------|-------|-----------|----------------------|--------|
+| Korn, måned | Danmarks Statistik, LPRIS10 | Månedligt, ca. 1½ måned bagud | Ja, med kildeangivelse | Ja |
+| Korn, uge | EU's Agri-food Data Portal | Ugentligt, ca. 1-2 uger bagud | Ja, med kildeangivelse | Ja |
+| Gødning, Danmark | Danmarks Statistik, LPRIS38 og LPRIS22 | Årligt (pris) og kvartalsvis (indeks) | Ja, med kildeangivelse | Ja |
+| Gødning, EU | EU's Agri-food Data Portal | Månedligt | Ja, med kildeangivelse | Ja |
+| Brugte maskiner | **Ingen fri kilde til rigtige priser fundet** | - | Mascus: nej. Klaravik: spørg først | - |
+| Maskiner, prisudvikling | Danmarks Statistik, LPRIS22 (indeks) | Kvartalsvis | Ja, med kildeangivelse | Ja |
+| Grøn trepart, tal | MARS (statens system) | Løbende | Offentligt tilgængeligt, men vilkår ikke fundet | Ja |
+| Grøn trepart, tekst | mgtp.dk og aftaleteksterne | Ved nyheder | Skriv selv, og link til kilden | Læst |
+
+## Korn
+
+### Danmarks Statistik, LPRIS10 (hovedkilde)
+- Tabel: https://www.statistikbanken.dk/lpris10
+- API: `POST https://api.statbank.dk/v1/data` (ingen nøgle). Siden kan hente direkte fra browseren.
+- Periode: januar 2005 til oktober 2026. Oktober blev offentliggjort 15. december 2026.
+- Enhed: kr. pr. 100 kg. Brug `ENHED` = `320` (løbende priser).
+- Koder i `PRODUKT`: 1000 hvede, 1005 rug, 1010 byg, 1011 maltbyg, 1015 havre, 1020 triticale, 1025 raps.
+- Eksempel, oktober 2026: hvede 151, byg 146, raps 378.
+- Ekstra: KAPIT1 har kapitelstakster for byg og hvede pr. landsdel, årligt fra 1985.
+
+### EU, ugepriser (supplement)
+- API: `https://api.tech.ec.europa.eu/agrifood/api/cereal/prices?memberStateCodes=DK&years=2026` (ingen nøgle)
+- Enhed: euro pr. ton. Skal omregnes, hvis tallene vises sammen med LPRIS10.
+- Vælg ét prisled (`stageName`), fx "Rendu Port - Delivered". Bland dem ikke.
+- Pas på: prisen er tekst med komma (`€211,30`), og `€,00` skal behandles som manglende tal. Svaret havde flere uger, end ét år kan indeholde, så filtrér selv på dato.
+- Browseren må ikke hente direkte (ingen CORS). Tallene skal hentes med et script og gemmes i `data/`.
+
+## Gødning
+
+### Danmarks Statistik
+- LPRIS38: årlige priser i kr. Nye produktgrupper fra 2025, så 2025 kan ikke sammenlignes direkte med tidligere år. Koder fra 2025: 1486 N, 1488 NS 27 %, 1492 NS 24-26 %, 1494 flydende, 1496 P, 1498 K, 1506 NPK. Enheden står ikke på de nye grupper (de gamle er kr. pr. 100 kg). Tjek det i opgave 2.2.
+- LPRIS22: kvartalsvist prisindeks fra 2020 (2020 = 100). Koder: 0375 gødning i alt, 0385 kvælstof, 0395 kalium, 0415 NPK. Gødning i alt lå på 174 i 3. kvartal 2026.
+
+### EU, månedspriser
+- API: `https://api.tech.ec.europa.eu/agrifood/api/fertiliser/prices?years=2026` (ingen nøgle, ingen CORS)
+- Periode: 2019 til november 2026. Kun kvælstof (N), fosfor (P) og kalium (K), og kun for EU samlet, ikke Danmark.
+- Enhed: euro pr. ton. Det er ikke afklaret, om det er pr. ton vare eller pr. ton næringsstof. Tjek det i opgave 2.2, før tallene vises.
+
+**Forslag:** Vis EU's månedspriser som graf og det danske indeks ved siden af. Skriv tydeligt, hvad der er EU, og hvad der er Danmark.
+
+## Brugte maskiner
+
+Vi fandt ingen fri kilde med rigtige priser på brugte maskiner i Danmark.
+
+- **Mascus: må ikke bruges.** Vilkårene forbyder automatisk indsamling og nævner direkte brug af annoncedata i prisværktøjer og dashboards. Se https://www.mascus.com/general-terms
+- **Klaravik: uafklaret.** Købsvilkårene nævner ikke genbrug af priser. Det er ikke en tilladelse, så spørg dem først (info@klaravik.dk).
+- **Maskinbladet: ikke undersøgt.** Siden afviste vores automatiske opslag.
+- **Danmarks Statistik, LPRIS22: må bruges.** Prisindeks pr. kvartal: 0615 traktorer, 0580 markmaskiner, 0590 høstmaskiner. Det viser prisudvikling, ikke hvad en bestemt maskine koster, og må ikke kaldes brugtpriser.
+
+**Mulige veje (ejeren vælger):**
+1. Vis indekset som graf, og link til søgninger på Mascus og Klaravik.
+2. Spørg Klaravik om lov til at vise priser fra afsluttede auktioner.
+3. Ejeren indtaster selv priser, han eller hun har fra egne handler eller tilbud.
+
+Billeder: brug egne billeder eller billeder med fri licens. Tag dem ikke fra annoncer.
+
+## Grøn trepart
+
+### Tal: MARS
+- Side: https://mars.sgav.dk (Styrelsen for Grøn Arealomlægning og Vandmiljø)
+- Mål: `https://mars.sgav.dk/api/status/metadata`
+- Status pr. kommune: `https://mars.sgav.dk/api/status/municipality` (ca. 4 MB, hent med script)
+- Udvikling: `https://mars.sgav.dk/api/status/projects/history?fromYear=2025&fromQuarter=1&toYear=2026&toQuarter=4`. Tal findes fra 3. kvartal 2025.
+- Nationale mål: 250.000 ha ny skov, 140.000 ha lavbund mv. og 12.776 ton mindre kvælstof.
+- Eksempel, 4. kvartal 2026 (ikke afsluttet): 155 projekter er anlagt.
+- Pas på: vi fandt hverken dokumentation eller vilkår for API'et. Det kan ændre sig uden varsel. Spørg styrelsen, før siden lægges på nettet (opgave 3.2).
+
+### Tekst
+- Overblik: https://mgtp.dk/groent-danmark/om-den-groenne-trepart
+- Aftalen, juni 2024: https://oem.dk/media/10040/aftale-om-et-groent-danmark-24-juni-2024-a.pdf
+- Implementering, november 2024: https://regeringen.dk/media/13526/aftale-om-implementering-af-et-groent-danmark.pdf
+- CO2e-afgift på husdyr ifølge aftalen: 300 kr. pr. ton i 2030, stigende til 750 kr. i 2035. Med 60 % bundfradrag svarer det til 120 og 300 kr. (2022-priser).
+- Afgiften er **aftalt, men vi fandt ingen vedtaget lov**. Ifølge https://gransk.nu/landbrug/ var der intet lovforslag pr. 28. oktober 2026. Tjek ft.dk igen i opgave 2.4.
+
+## Sådan angiver vi kilden
+
+- Danmarks Statistik (svarer til CC BY 4.0): "Kilde: Danmarks Statistik, statistikbanken.dk/lpris10". Har vi regnet på tallene, skriver vi "Egne beregninger baseret på tal fra Danmarks Statistik". Logoet må ikke bruges. Se https://www.dst.dk/da/presse/kildeangivelse
+- EU (CC BY 4.0, medmindre andet er angivet): "Kilde: Europa-Kommissionen, Agri-food Data Portal". Skriv, hvis tallene er ændret eller omregnet. Se https://commission.europa.eu/legal-notice_en
+- MARS: "Kilde: MARS, Styrelsen for Grøn Arealomlægning og Vandmiljø", med dato for hentning.
