@@ -13,6 +13,6 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 | 2.4 | Grøn trepart | Siden forklarer kort aftalen, vigtige datoer og tal med links til kilder | Færdig | Claude Code | main | Projekttal er i `data/trepart.js`. Mål og hektar står i `index.html` og opdateres af scriptet fra 3.1. Datoerne skal rettes i hånden. Regnemåden står i `DATAKILDER.md` |
 | 2.5 | Såsæd | Man kan vælge afgrøde og se rigtige priser på såsæd med kilde og dato på kornsiden | Færdig | Claude Code | main | Tallene er i `data/saasaed.js`. Nye årstal kommer i april |
 | 3.1 | Gør det nemt at opdatere tallene | Nye tal kan lægges ind efter en kort vejledning eller hentes automatisk | Færdig | Claude Code | main | Dobbeltklik på `Opdater tal.cmd`. Scriptet er `vaerktoejer/opdater.ps1`. Se "Opdater tallene" i `README.md` |
-| 3.2 | Læg siden på nettet | Siden kan åbnes på telefonen via et link, og ejeren har godkendt, hvem der kan se den | Klar | | | Spørg ejeren før udgivelse |
+| 3.2 | Læg siden på nettet | Siden kan åbnes på telefonen via et link, og ejeren har godkendt, hvem der kan se den | I gang | Claude Code | main | Spørg ejeren før udgivelse |
 
 ## Idéer og fejl
