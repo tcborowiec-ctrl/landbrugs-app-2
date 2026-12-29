@@ -26,11 +26,12 @@ jobs:
         with:
           ref: main
 
+      # Danmarks Statistik svarer ikke GitHubs computere (prøvet 29-12-2026), så de tal hentes på ejerens pc.
       # Fejler en kilde, gemmes de andre tal stadig. Sidste trin viser så fejlen.
       - name: Hent nye tal og nyheder
         id: hent
         continue-on-error: true
-        run: ./vaerktoejer/opdater.ps1
+        run: ./vaerktoejer/opdater.ps1 -UdenDst
 
       - name: Gem det, der er ændret
         id: gem

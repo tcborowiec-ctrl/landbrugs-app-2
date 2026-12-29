@@ -12,7 +12,8 @@ param(
   [string]$EuApi = 'https://api.tech.ec.europa.eu/agrifood/api',
   [string]$MarsApi = 'https://mars.sgav.dk/api/status',
   [string]$SgavFeed = 'https://www.sgav.dk/handlers/DynamicRss.ashx',
-  [string]$RitzauFeed = 'https://via.ritzau.dk/rss/releases/latest?publisherId='
+  [string]$RitzauFeed = 'https://via.ritzau.dk/rss/releases/latest?publisherId=',
+  [switch]$UdenDst # bruges på GitHub, hvor Danmarks Statistik ikke svarer
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -138,8 +139,9 @@ function Update-Datafil($fil, $nye, $offentliggjort, $note) {
   "nye tal: $antalNye, rettede tal: $antalRettet, seneste periode: $sidste"
 }
 
-function Invoke-Trin($navn, $kode) {
+function Invoke-Trin($navn, $kode, [switch]$Dst) {
   Write-Host "$navn ... " -NoNewline
+  if ($Dst -and $UdenDst) { Write-Host 'sprunget over'; return }
   try { Write-Host (& $kode) -ForegroundColor Green }
   catch {
     Write-Host 'FEJL. De gamle tal er beholdt.' -ForegroundColor Red
@@ -163,19 +165,19 @@ Write-Host ''
 Write-Host 'Henter nye tal. Det tager normalt under et minut.'
 Write-Host ''
 
-Invoke-Trin 'Korn' {
+Invoke-Trin -Dst 'Korn' {
   $k = @{ hvede = '1000'; rug = '1005'; byg = '1010'; maltbyg = '1011'; havre = '1015'; triticale = '1020'; raps = '1025' }
   $d = Get-DstTal 'LPRIS10' 'ENHED' '320' 'Løbende priser' $k.Values
   Update-Datafil 'data/korn.js' (Select-Varer $d.tal $k) $d.dato
 }
 
-Invoke-Trin 'Korn ab gård' {
+Invoke-Trin -Dst 'Korn ab gård' {
   $k = @{ hvede = '1036'; rug = '1042'; foderbyg = '1046'; maltbyg = '1052'; raps = '1122' }
   $d = Get-DstTal 'LPRIS11' 'ENHED' '320' 'Løbende priser' $k.Values
   Update-Datafil 'data/korn-gaard.js' (Select-Varer $d.tal $k) $d.dato
 }
 
-Invoke-Trin 'Såsæd' {
+Invoke-Trin -Dst 'Såsæd' {
   $k = @{ vinterhvede = '1380'; vaarhvede = '1385'; vinterrug = '1390'; hybridrug = '1392'; vinterbyg = '1395'; vaarbyg = '1400'; havre = '1405'; majs = '1410'; aerter = '1420'; raps = '1425' }
   $d = Get-DstTal 'LPRIS38' 'ENHED' '320' 'Løbende priser' $k.Values
   Update-Datafil 'data/saasaed.js' (Select-Varer $d.tal $k) $d.dato
@@ -193,13 +195,13 @@ Invoke-Trin 'Gødning i EU' {
   Update-Datafil 'data/goedning-eu.js' $ud
 }
 
-Invoke-Trin 'Gødning i Danmark' {
+Invoke-Trin -Dst 'Gødning i Danmark' {
   $k = @{ ialt = '0375'; kvaelstof = '0385'; fosfor = '0390'; kalium = '0395'; np = '0405'; pk = '0410'; npk = '0415' }
   $d = Get-DstTal 'LPRIS22' 'TAL' '178' 'Indeks (2020=100)' $k.Values
   Update-Datafil 'data/goedning-dk.js' (Select-Varer $d.tal $k) $d.dato
 }
 
-Invoke-Trin 'Maskiner' {
+Invoke-Trin -Dst 'Maskiner' {
   $k = @{ traktorer = '0615'; markmaskiner = '0580'; jordbehandling = '0585'; hoest = '0590' }
   $d = Get-DstTal 'LPRIS22' 'TAL' '178' 'Indeks (2020=100)' $k.Values
   $varer = Select-Varer $d.tal $k

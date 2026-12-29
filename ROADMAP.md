@@ -19,6 +19,8 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 | 4.3 | Dagens nyheder på forsiden | Forsiden viser de nyeste vigtige nyheder for landmænd med dato og link | Færdig | Claude Code | main | Officielle nyheder fra SGAV og to ministerier i `data/nyheder.js`. Ordene, der udvælger dem, står i `opdater.ps1`. LandbrugsAvisen må ikke bruges |
 | 4.4 | Husk-liste med regler og frister | Forsiden viser de næste frister, hver med kilde til den gældende regel | Færdig | Claude Code | main | Fristerne står i `data/frister.js`. Datoerne for Fællesskema 2027 er fra et udkast og skal tjekkes, når bekendtgørelsen er fundet. Se `DATAKILDER.md` |
 | 4.5 | Maskinbladet og traktorsøgning | Man kan åbne Maskinbladet og en færdig traktorsøgning med ejerens kriterier | Færdig | Claude Code | main | Kun links, ingen kopierede annoncer. Timer kan ikke filtreres, så det står som en huskenote |
-| 4.6 | Automatisk daglig opdatering | Tal og nyheder hentes hver dag, uden at nogen skal gøre noget | I gang | Claude Code | main | Fx GitHub Actions med `vaerktoejer/opdater.ps1` |
+| 4.6 | Automatisk daglig opdatering | Tal og nyheder hentes hver dag, uden at nogen skal gøre noget | I gang | Claude Code | main | `.github/workflows/daglig-opdatering.yml`. Danmarks Statistik svarer ikke fra GitHub, så korn, såsæd, dansk gødningsindeks og maskiner hentes stadig med `Opdater tal.cmd` |
 
 ## Idéer og fejl
+
+- Tal fra Danmarks Statistik hentes ikke automatisk (se 4.6). De kan evt. hentes af en planlagt opgave på ejerens pc.

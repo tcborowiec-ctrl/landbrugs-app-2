@@ -11,7 +11,7 @@ Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-m
 
 **Se siden:** https://tcborowiec-ctrl.github.io/landbrugs-app-2/
 
-**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Tal og nyheder hentes automatisk hver morgen, se "Opdater tallene".
+**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Nyheder, EU's gødningspriser og tal for grøn trepart hentes automatisk hver morgen. Tal fra Danmarks Statistik hentes med et dobbeltklik, se "Opdater tallene".
 
 ## Teknik
 
@@ -59,13 +59,15 @@ Findes nu:
 
 ## Opdater tallene
 
-GitHub henter nye tal og nyheder hver morgen omkring kl. 5-6 og lægger dem på siden. Din pc behøver ikke være tændt. Mange af tallene kommer kun én gang om måneden eller sjældnere, så de ændrer sig ikke hver dag.
+GitHub henter nyheder, EU's gødningspriser og tal for grøn trepart hver morgen omkring kl. 5-6 og lægger dem på siden. Din pc behøver ikke være tændt.
+
+Tal fra Danmarks Statistik (korn, såsæd, dansk gødningsindeks og maskiner) kan ikke hentes fra GitHub. De skal hentes på din egen pc, se nedenfor.
 
 Vil du starte den selv: Åbn projektet på GitHub, vælg fanen Actions, "Daglig opdatering" og "Run workflow". Et rødt kryds betyder, at mindst én kilde ikke kunne hentes. De gamle tal fra den kilde bliver så stående, og resten opdateres stadig.
 
 ### På din egen pc
 
-Det er kun nødvendigt, hvis den automatiske opdatering er i stykker.
+Gør det én gang om måneden for at få nye tal fra Danmarks Statistik.
 
 1. Dobbeltklik på `Opdater tal.cmd`. Den kræver internet og tager normalt under et minut.
 2. Læs, hvad der står i vinduet. Grønt betyder, at tallene er hentet og kontrolleret. Rødt betyder, at de gamle tal er beholdt.
