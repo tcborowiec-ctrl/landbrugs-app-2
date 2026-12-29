@@ -11,6 +11,7 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 | 2.2 | Gødningspriser | Man kan vælge gødningstype og se rigtige priser med kilde og dato | Klar | | | Efter 1.1 og 1.3 |
 | 2.3 | Brugte maskiner | Man kan vælge maskintype og se prisindeks med kilde og dato, et billede, som vi må bruge, og links til Mascus og Klaravik. Det står tydeligt, at indekset ikke er brugtpriser | Klar | | | Efter 1.1 og 1.3. Ejeren har valgt prisindeks (LPRIS22), se `DATAKILDER.md`. Mascus må ikke kopieres |
 | 2.4 | Grøn trepart | Siden forklarer kort aftalen, vigtige datoer og tal med links til kilder | Klar | | | Efter 1.1 og 1.2 |
+| 2.5 | Såsæd | Man kan vælge afgrøde og se rigtige priser på såsæd med kilde og dato på kornsiden | I gang | Claude Code | main | |
 | 3.1 | Gør det nemt at opdatere tallene | Nye tal kan lægges ind efter en kort vejledning eller hentes automatisk | Klar | | | Efter 2.1-2.3 |
 | 3.2 | Læg siden på nettet | Siden kan åbnes på telefonen via et link, og ejeren har godkendt, hvem der kan se den | Klar | | | Spørg ejeren før udgivelse |
 
