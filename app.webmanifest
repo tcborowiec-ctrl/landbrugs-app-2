@@ -1,0 +1,22 @@
+{
+  "name": "Landbrugs app 2",
+  "short_name": "Landbrug",
+  "description": "Priser på korn, gødning og maskiner samt tal for grøn trepart.",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12372A",
+  "theme_color": "#12372A",
+  "icons": [
+    { "src": "billeder/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "billeder/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "billeder/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Korn", "url": "./#korn" },
+    { "name": "Gødning", "url": "./#goedning" },
+    { "name": "Brugte maskiner", "url": "./#maskiner" },
+    { "name": "Grøn trepart", "url": "./#trepart" }
+  ]
+}

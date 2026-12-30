@@ -6,6 +6,15 @@
   <title>Landbrugs app 2</title>
   <meta name="description" content="Priser på korn, gødning og maskiner samt tal for grøn trepart.">
   <meta name="theme-color" content="#12372A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Landbrugs app 2">
+  <meta property="og:description" content="Priser på korn, gødning og maskiner samt tal for grøn trepart.">
+  <meta property="og:url" content="https://tcborowiec-ctrl.github.io/landbrugs-app-2/">
+  <meta property="og:image" content="https://tcborowiec-ctrl.github.io/landbrugs-app-2/billeder/ikon-512.png">
+  <meta name="apple-mobile-web-app-title" content="Landbrug">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="billeder/ikon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="billeder/ikon-180.png">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous" defer></script>
   <script src="data/korn-gaard.js" defer></script>
@@ -25,6 +34,7 @@
   <script src="js/beregner.js" defer></script>
   <script src="js/frister.js" defer></script>
   <script src="js/nyheder.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
   <a class="spring-over" href="#indhold">Spring til indhold</a>
@@ -41,6 +51,8 @@
       </ul>
     </nav>
   </header>
+
+  <p class="net" data-net role="status"></p>
 
   <main id="indhold" tabindex="-1">
 
@@ -83,6 +95,21 @@
           <img src="billeder/trepart.svg" alt="">
           <span class="mark-tekst"><strong>Grøn trepart</strong><span>Aftalen, datoerne og hvor langt vi er</span></span>
         </a>
+      </div>
+
+      <!-- Installation og deling, js/app.js -->
+      <div class="husk app" data-app>
+        <h2>Få siden som app</h2>
+        <div data-app-installer>
+          <p>Læg siden på telefonen som en app. Den er gratis og kan også åbnes uden internet.</p>
+          <button class="knap" type="button" data-app-knap hidden>Installer appen</button>
+          <div data-app-vejledning>
+            <p data-app-iphone><strong>iPhone:</strong> Åbn siden i Safari. Tryk på del-knappen, en firkant med en pil op. Ser du den ikke, så tryk først på de tre prikker. Vælg "Føj til hjemmeskærm".</p>
+            <p data-app-android><strong>Android:</strong> Åbn siden i Chrome. Tryk på de tre prikker øverst, og vælg "Føj til startskærm" eller "Installer app".</p>
+          </div>
+        </div>
+        <button class="knap-lille" type="button" data-app-del hidden>Send appen til andre</button>
+        <p data-app-besked role="status"></p>
       </div>
     </section>
 

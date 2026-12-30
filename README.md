@@ -15,7 +15,7 @@ Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-m
 
 ## Teknik
 
-Almindelig HTML, CSS og JavaScript uden byggetrin. Graferne laves med Chart.js 4.6.4, som hentes fra jsDelivr, når siden åbnes. Graferne kræver derfor internet. Uden internet vises tallene i en tabel. Der skal ikke installeres andet end en browser.
+Almindelig HTML, CSS og JavaScript uden byggetrin. Graferne laves med Chart.js 4.6.4, som hentes fra jsDelivr første gang, siden åbnes. Åbnes `index.html` direkte fra mappen uden internet, vises tallene i en tabel i stedet for grafer. Der skal ikke installeres andet end en browser.
 
 Alt på siden kan ses af dem, der åbner den. Læg derfor aldrig nøgler eller adgangskoder i koden.
 
@@ -43,6 +43,9 @@ Findes nu:
 | `js/tilbud.js` | Felt til egne tilbud på korn og NPK. Gemmes kun i brugerens browser |
 | `js/frister.js` | Huskelisten på forsiden |
 | `js/nyheder.js` | Nyhederne på forsiden |
+| `js/app.js` | Installation og deling af appen, og besked når internettet mangler |
+| `sw.js` | Gemmer siden på telefonen, så appen virker uden internet |
+| `app.webmanifest` | Appens navn, ikon og farver |
 | `data/nyheder.js` | Overskrifter, dato og link. Skrives af scriptet, ret den ikke i hånden |
 | `data/frister.js` | Frister og forbud til huskelisten, med kilde til hver |
 | `js/beregner.js` | Beregner til afregning. Tallene gemmes kun i brugerens browser |
@@ -58,7 +61,7 @@ Findes nu:
 | `.github/workflows/daglig-opdatering.yml` | Kører scriptet på GitHub hver morgen |
 | `Opdater tal.cmd` | Dobbeltklik for at hente nye tal på din egen pc |
 | `vaerktoejer/opdater.ps1` | Scriptet, som henter og kontrollerer tallene |
-| `billeder/` | Egne tegninger (SVG), som vi frit må bruge |
+| `billeder/` | Egne tegninger (SVG) og appens ikoner (PNG), som vi frit må bruge |
 
 ## Opdater tallene
 
@@ -88,6 +91,14 @@ Det her skal rettes i hånden, fordi det ikke er tal fra en database:
 - traktorsøgningen (mærker, pris og årgang står i linkene i `index.html`)
 
 Til AI-modeller: Scriptet er `vaerktoejer/opdater.ps1`. En ny vare skal tilføjes både i datafilen og i scriptets liste med koder. Test på en kopi med `-Rod <mappe>`. Den daglige kørsel pusher til main, så hent altid ændringer med `git pull --ff-only`, før du starter. Ordene, der udvælger nyheder, står i trinnet "Nyheder".
+
+## Siden som app
+
+Send linket til siden. Modtageren åbner det på telefonen og finder "Få siden som app" nederst på forsiden. På Android er der en knap til at installere, hvis browseren understøtter det. På iPhone vælger man "Føj til hjemmeskærm" i Safari.
+
+Appen henter de nyeste tal, når den åbnes. Uden internet viser den de tal, der sidst blev hentet. Tilbud, man har gemt i Safari, følger ikke med over i appen på iPhone.
+
+Til AI-modeller: `sw.js` finder selv filerne i `index.html`, så nye filer kræver ikke andet. Det kan kun testes via en server eller den rigtige side, ikke ved at dobbeltklikke på `index.html`.
 
 ## Dine egne tilbud
 

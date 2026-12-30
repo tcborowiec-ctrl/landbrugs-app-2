@@ -329,6 +329,13 @@ h3 { margin: 0 0 1.25rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--skrift
 .beregner details li { margin-bottom: .4rem; }
 .beregner .tilbud-note { max-width: 46rem; font-size: .9375rem; }
 
+/* Siden som app (js/app.js) */
+.app p { max-width: 46rem; margin: 0 0 1rem; }
+.app .knap { margin-bottom: 1rem; }
+.app [data-app-besked] { margin: 1rem 0 0; }
+.app [data-app-besked]:empty, .net:empty { display: none; }
+.net { position: fixed; inset: auto 0 0; z-index: 9; margin: 0; padding: .6rem var(--kant); background: var(--blaek); color: var(--hvid); font-weight: 600; }
+
 /* Links til maskiner til salg */
 .soegning { max-width: 46rem; margin: 0 0 1rem; }
 h4 { margin: 0 0 .5rem; font: 600 1.25rem/1.3 var(--skrift); color: var(--hegn); }
