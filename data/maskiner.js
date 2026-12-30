@@ -7,7 +7,7 @@ window.LANDBRUGSDATA.maskiner = {
   valgNavn: 'Maskintype',
   kilde: { navn: 'Danmarks Statistik, statistikbanken.dk/lpris22', url: 'https://www.statistikbanken.dk/lpris22' },
   offentliggjort: '2026-11-17',
-  hentet: '2026-12-29',
+  hentet: '2026-12-30',
   note: 'Indekset viser, hvor meget prisen har ændret sig siden 2020. Det er ikke priser på brugte maskiner. De seneste kvartaler er foreløbige. Ændringen på et år har vi selv regnet ud.',
   varer: [
     {

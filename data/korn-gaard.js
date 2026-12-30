@@ -7,7 +7,7 @@ window.LANDBRUGSDATA.kornGaard = {
   valgNavn: 'Afgrøde',
   kilde: { navn: 'Danmarks Statistik, statistikbanken.dk/lpris11', url: 'https://www.statistikbanken.dk/lpris11' },
   offentliggjort: '2026-12-15',
-  hentet: '2026-12-29',
+  hentet: '2026-12-30',
   note: 'Det er et gennemsnit for konventionelle landmænd i hele landet, ikke et tilbud til dig. Din pris afhænger af kvalitet, mængde, tidspunkt og aftale. Det seneste år er foreløbigt. Ændringen på et år har vi selv regnet ud.',
   varer: [
     {

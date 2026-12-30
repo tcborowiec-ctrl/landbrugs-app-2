@@ -6,7 +6,7 @@ window.LANDBRUGSDATA.saasaed = {
   valgNavn: 'Såsæd',
   kilde: { navn: 'Danmarks Statistik, statistikbanken.dk/lpris38', url: 'https://www.statistikbanken.dk/lpris38' },
   offentliggjort: '2026-04-17',
-  hentet: '2026-12-29',
+  hentet: '2026-12-30',
   note: 'Tallene er årlige. De seneste to år er foreløbige og kan blive ændret. Ændringen på et år har vi selv regnet ud.',
   varer: [
     { id: 'vinterhvede', navn: 'Vinterhvede', punkter: [['2020', 307], ['2021', 356], ['2022', 416], ['2023', 401], ['2024', 375], ['2025', 360]] },
