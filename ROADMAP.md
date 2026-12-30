@@ -33,4 +33,4 @@ Status:
 
 ## Idéer og fejl
 
-- **I1** 🔨 i gang (Claude Code, main): Tal fra Danmarks Statistik hentes ikke automatisk (se 4.6). De kan evt. hentes af en planlagt opgave på ejerens pc.
+- **I1** 👀 klar til test (Claude Code, main): Tal fra Danmarks Statistik hentes ikke automatisk (se 4.6). De kan evt. hentes af en planlagt opgave på ejerens pc. Note: Ejeren slår det til med `Automatisk hentning.cmd`. Scriptet er `vaerktoejer/automatisk-hentning.ps1`, som kører `opdater.ps1 -KunDst` i en midlertidig kopi og pusher til main. Test mod en lokal kopi med `-Projekt <mappe>` og `-Log <fil>`. Selve den planlagte opgave i Windows er ikke prøvet endnu.

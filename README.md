@@ -13,7 +13,7 @@ Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-m
 
 **Se siden:** https://tcborowiec-ctrl.github.io/landbrugs-app-2/
 
-**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Nyheder, EU's priser på korn og gødning og tal for grøn trepart hentes automatisk hver morgen. Tal fra Danmarks Statistik hentes med et dobbeltklik, se "Opdater tallene".
+**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Nyheder, EU's priser på korn og gødning og tal for grøn trepart hentes automatisk hver morgen. Tal fra Danmarks Statistik hentes af din egen pc, automatisk eller med et dobbeltklik, se "Opdater tallene".
 
 ## Teknik
 
@@ -62,7 +62,9 @@ Findes nu:
 | `data/trepart.js` | Antal projekter i grøn trepart fra MARS. Mål, hektar og datoer står direkte i `index.html` |
 | `.github/workflows/daglig-opdatering.yml` | Kører scriptet på GitHub hver morgen |
 | `Opdater tal.cmd` | Dobbeltklik for at hente nye tal på din egen pc |
+| `Automatisk hentning.cmd` | Dobbeltklik for at slå daglig hentning fra Danmarks Statistik til eller fra på din egen pc |
 | `vaerktoejer/opdater.ps1` | Scriptet, som henter og kontrollerer tallene |
+| `vaerktoejer/automatisk-hentning.ps1` | Henter tal fra Danmarks Statistik og lægger dem på GitHub |
 | `billeder/` | Egne tegninger (SVG) og appens ikoner (PNG), som vi frit må bruge |
 
 ## Opdater tallene
@@ -73,9 +75,18 @@ Tal fra Danmarks Statistik (korn, såsæd, dansk gødningsindeks og maskiner) ka
 
 Vil du starte den selv: Åbn projektet på GitHub, vælg fanen Actions, "Daglig opdatering" og "Run workflow". Et rødt kryds betyder, at mindst én kilde ikke kunne hentes. De gamle tal fra den kilde bliver så stående, og resten opdateres stadig.
 
-### På din egen pc
+### Automatisk på din egen pc
 
-Gør det én gang om måneden for at få nye tal fra Danmarks Statistik.
+Dobbeltklik på `Automatisk hentning.cmd`, og skriv TIL. Så henter pc'en tal fra Danmarks Statistik hver dag kl. 12 og lægger nye tal på hjemmesiden. Var pc'en slukket, sker det, når den er tændt igen, og du er logget ind. Dobbeltklik igen for at slå det fra.
+
+- Projektmappen bliver ikke ændret. Tallene hentes i en midlertidig kopi og pushes direkte til main.
+- Ser et tal usædvanligt ud, bliver det ikke lagt på siden.
+- Resultatet står i `vaerktoejer/automatisk-hentning.log`. Er der ikke hentet tal i over en uge, viser pc'en en besked.
+- Flytter du projektmappen, så dobbeltklik på filen igen, og tryk Enter.
+
+### Med et dobbeltklik
+
+Er den automatiske hentning slået fra, så gør det én gang om måneden for at få nye tal fra Danmarks Statistik.
 
 1. Dobbeltklik på `Opdater tal.cmd`. Den kræver internet og tager normalt under et minut.
 2. Læs, hvad der står i vinduet. Grønt betyder, at tallene er hentet og kontrolleret. Rødt betyder, at de gamle tal er beholdt.

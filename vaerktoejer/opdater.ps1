@@ -14,7 +14,8 @@ param(
   [string]$MarsApi = 'https://mars.sgav.dk/api/status',
   [string]$SgavFeed = 'https://www.sgav.dk/handlers/DynamicRss.ashx',
   [string]$RitzauFeed = 'https://via.ritzau.dk/rss/releases/latest?publisherId=',
-  [switch]$UdenDst # bruges på GitHub, hvor Danmarks Statistik ikke svarer
+  [switch]$UdenDst, # bruges på GitHub, hvor Danmarks Statistik ikke svarer
+  [switch]$KunDst # bruges af automatisk-hentning.ps1 på ejerens pc. GitHub henter resten
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -142,7 +143,7 @@ function Update-Datafil($fil, $nye, $offentliggjort, $note) {
 
 function Invoke-Trin($navn, $kode, [switch]$Dst) {
   Write-Host "$navn ... " -NoNewline
-  if ($Dst -and $UdenDst) { Write-Host 'sprunget over'; return }
+  if (($Dst -and $UdenDst) -or (-not $Dst -and $KunDst)) { Write-Host 'sprunget over'; return }
   try { Write-Host (& $kode) -ForegroundColor Green }
   catch {
     Write-Host 'FEJL. De gamle tal er beholdt.' -ForegroundColor Red
