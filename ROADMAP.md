@@ -33,4 +33,4 @@ Status:
 
 ## Idéer og fejl
 
-- **I1** ⬜ ikke startet: Tal fra Danmarks Statistik hentes ikke automatisk (se 4.6). De kan evt. hentes af en planlagt opgave på ejerens pc.
+- **I1** 🔨 i gang (Claude Code, main): Tal fra Danmarks Statistik hentes ikke automatisk (se 4.6). De kan evt. hentes af en planlagt opgave på ejerens pc.
