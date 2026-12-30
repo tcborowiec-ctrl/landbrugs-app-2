@@ -20,6 +20,8 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 | 4.4 | Husk-liste med regler og frister | Forsiden viser de næste frister, hver med kilde til den gældende regel | Færdig | Claude Code | main | Fristerne står i `data/frister.js`. Datoerne for Fællesskema 2027 er fra et udkast og skal tjekkes, når bekendtgørelsen er fundet. Se `DATAKILDER.md` |
 | 4.5 | Maskinbladet og traktorsøgning | Man kan åbne Maskinbladet og en færdig traktorsøgning med ejerens kriterier | Færdig | Claude Code | main | Kun links, ingen kopierede annoncer. Timer kan ikke filtreres, så det står som en huskenote |
 | 4.6 | Automatisk daglig opdatering | Tal og nyheder hentes hver dag, uden at nogen skal gøre noget | Færdig | Claude Code | main | `.github/workflows/daglig-opdatering.yml`. Danmarks Statistik svarer ikke fra GitHub, så korn, såsæd, dansk gødningsindeks og maskiner hentes stadig med `Opdater tal.cmd` |
+| 4.7 | EU's ugepriser på korn | Man kan se de nyeste danske ugepriser på hvede, rug, foderbyg og maltbyg med kilde og dato, og de hentes automatisk | I gang | Claude Code | main | EU-Kommissionens API, levering til havn i København |
+| 4.8 | Beregner til afregning | Man kan se sin pris efter vand, tørring, kvalitet, lager og fragt hos DLG, Lantmännen Agro og DLF, med satser tjekket mod betingelserne for 2026 | I gang | Claude Code | main | Bygger på ejerens gamle fil |
 
 ## Idéer og fejl
 
