@@ -310,6 +310,25 @@ h3 { margin: 0 0 1.25rem; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--skrift
 .tilbud li span { min-width: 0; overflow-wrap: anywhere; }
 .tilbud .tilbud-note { max-width: 46rem; font-size: .9375rem; }
 
+/* Beregner til afregning (js/beregner.js) */
+.beregner { border-bottom: 8px solid var(--farve); padding-bottom: 1.25rem; }
+.beregner p { margin: 0; }
+.beregner-form { align-items: start; }
+.beregner-form > .knap-lille { align-self: end; justify-self: start; }
+.felt[hidden] { display: none; }
+.felt-hjaelp { margin-top: .3rem !important; font-size: .9375rem; }
+.beregner-resultat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem 2.5rem; margin: 1.75rem 0 1rem; padding: 1.25rem; background: var(--himmel); }
+.beregner-resultat > div { grid-column: 1 / -1; }
+.beregner-resultat .satser { margin: 0; align-self: start; }
+.beregner-resultat .satser[hidden] { display: none; }
+.beregner-resultat th { padding-right: 1rem; }
+.beregner .beregner-sum th, .beregner .beregner-sum td { font-weight: 700; border-bottom: 0; }
+.beregner-fejl { font-weight: 600; }
+.beregner summary { display: inline-block; padding: .6rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.beregner details ul { max-width: 46rem; margin: 0 0 1rem; padding-left: 1.25rem; }
+.beregner details li { margin-bottom: .4rem; }
+.beregner .tilbud-note { max-width: 46rem; font-size: .9375rem; }
+
 /* Links til maskiner til salg */
 .soegning { max-width: 46rem; margin: 0 0 1rem; }
 h4 { margin: 0 0 .5rem; font: 600 1.25rem/1.3 var(--skrift); color: var(--hegn); }

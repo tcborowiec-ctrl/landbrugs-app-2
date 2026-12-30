@@ -11,7 +11,7 @@ Siden skal vise tallene med grafer og billeder, og man vælger emne i dropdown-m
 
 **Se siden:** https://tcborowiec-ctrl.github.io/landbrugs-app-2/
 
-**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Nyheder, EU's gødningspriser og tal for grøn trepart hentes automatisk hver morgen. Tal fra Danmarks Statistik hentes med et dobbeltklik, se "Opdater tallene".
+**Status:** Forside, menu, graf og dropdowns virker. Alle fire emner har rigtige tal. Maskintallene er et prisindeks, ikke brugtpriser. Nyheder, EU's priser på korn og gødning og tal for grøn trepart hentes automatisk hver morgen. Tal fra Danmarks Statistik hentes med et dobbeltklik, se "Opdater tallene".
 
 ## Teknik
 
@@ -45,6 +45,9 @@ Findes nu:
 | `js/nyheder.js` | Nyhederne på forsiden |
 | `data/nyheder.js` | Overskrifter, dato og link. Skrives af scriptet, ret den ikke i hånden |
 | `data/frister.js` | Frister og forbud til huskelisten, med kilde til hver |
+| `js/beregner.js` | Beregner til afregning. Tallene gemmes kun i brugerens browser |
+| `data/afregning.js` | Satser hos DLG, Lantmännen Agro og DLF for høst 2026 |
+| `data/korn-uge.js` | Danske ugepriser på korn fra EU, omregnet til kroner |
 | `data/korn-gaard.js` | Salgspris på korn og raps ab gård fra Danmarks Statistik, månedligt fra januar 2025 |
 | `data/korn.js` | Kornpriser fra Danmarks Statistik, januar 2005 til oktober 2026 |
 | `data/saasaed.js` | Såsædspriser fra Danmarks Statistik, årligt 2020-2025 |
@@ -59,7 +62,7 @@ Findes nu:
 
 ## Opdater tallene
 
-GitHub henter nyheder, EU's gødningspriser og tal for grøn trepart hver morgen omkring kl. 5-6 og lægger dem på siden. Din pc behøver ikke være tændt.
+GitHub henter nyheder, EU's ugepriser på korn, EU's gødningspriser og tal for grøn trepart hver morgen omkring kl. 5-6 og lægger dem på siden. Din pc behøver ikke være tændt.
 
 Tal fra Danmarks Statistik (korn, såsæd, dansk gødningsindeks og maskiner) kan ikke hentes fra GitHub. De skal hentes på din egen pc, se nedenfor.
 
@@ -79,6 +82,7 @@ Kornpriser og EU's gødningspriser kommer hver måned, de danske indeks for gød
 Det her skal rettes i hånden, fordi det ikke er tal fra en database:
 
 - huskelisten på forsiden (`data/frister.js`). Gennemgå den mindst hver tredje måned, og ret datoen `tjekket`. Ellers viser siden en advarsel
+- satserne i beregneren (`data/afregning.js`). Gennemgå dem hver sommer, når de nye høstbetingelser kommer. Efter 30. juni 2027 viser siden en advarsel
 - datoerne under grøn trepart, og om CO2e-afgiften på husdyr er blevet vedtaget
 - links til Maskinbladet, Mascus og Klaravik
 - traktorsøgningen (mærker, pris og årgang står i linkene i `index.html`)
@@ -90,6 +94,10 @@ Til AI-modeller: Scriptet er `vaerktoejer/opdater.ps1`. En ny vare skal tilføje
 Øverst under Korn og Gødning kan du skrive de tilbud, du får. Siden viser det nyeste tilbud, og om prisen er steget eller faldet siden det forrige.
 
 Tilbuddene gemmes kun i den browser, du bruger. De kommer ikke på GitHub, og de følger ikke med fra telefon til computer. De forsvinder, hvis du rydder browserens data.
+
+## Beregneren
+
+Under Korn kan du regne ud, hvad du får efter vand, tørring, rensning, kvalitet, lager og fragt. Prisen er udfyldt med dit nyeste tilbud. Har du ikke skrevet et, bruges EU's ugepris, og for raps gennemsnittet ab gård. Beregningen er vejledende.
 
 ## Sådan tilføjer du en ny graf
 

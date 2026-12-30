@@ -131,6 +131,7 @@
     }
 
     function vis() {
+      document.dispatchEvent(new Event('tilbud-aendret')); // js/beregner.js lytter
       const aabne = new Set([...liste.querySelectorAll('details[open]')].map((d) => d.dataset.vare));
       let alle = [];
       try { alle = hent(); } catch (_e) { /* ulæselige data vises som ingen tilbud */ }

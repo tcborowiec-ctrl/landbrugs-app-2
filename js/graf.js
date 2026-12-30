@@ -16,7 +16,7 @@
 //       { id: 'hvede', navn: 'Hvede', punkter: [['2026-09', 142], ['2026-10', 151]] }   // og evt. note: '...'
 //     ]
 //   };
-// Perioder skrives '2026-10' (måned), '2026K3' (kvartal) eller '2026' (år), ældste først.
+// Perioder skrives '2026-12-07' (uge, mandagens dato), '2026-10' (måned), '2026K3' (kvartal) eller '2026' (år), ældste først.
 // En manglende værdi skrives null. Så får linjen et hul.
 (function () {
   const PERIODER = [
@@ -33,6 +33,8 @@
   const css = (el, navn) => getComputedStyle(el).getPropertyValue(navn).trim();
 
   function periodeNavn(periode, lang) {
+    const uge = /^(\d{4})-(\d{2})-(\d{2})$/.exec(periode);
+    if (uge) return (lang ? 'ugen fra ' : '') + Number(uge[3]) + '. ' + (lang ? MD_LANG : MD_KORT)[uge[2] - 1] + ' ' + uge[1];
     const md = /^(\d{4})-(\d{2})$/.exec(periode);
     if (md) return (lang ? MD_LANG : MD_KORT)[md[2] - 1] + ' ' + md[1];
     const kv = /^(\d{4})K(\d)$/.exec(periode);
@@ -43,6 +45,10 @@
   const datoNavn = (dato) => Number(dato.slice(8)) + '. ' + periodeNavn(dato.slice(0, 7), true);
   // '2026-10' minus 1 år bliver '2025-10'
   const traekAarFra = (periode, aar) => (Number(periode.slice(0, 4)) - aar) + periode.slice(4);
+  // Samme periode året før. For uger er det mandagen 52 uger tidligere.
+  const aaretFoer = (periode) => (periode.length === 10
+    ? new Date(Date.parse(periode) - 364 * 864e5).toISOString().slice(0, 10)
+    : traekAarFra(periode, 1));
 
   function lav(tag, klasse, tekst) {
     const el = document.createElement(tag);
@@ -292,7 +298,7 @@
         lav('strong', '', talformat.format(nyVaerdi)),
         ' ' + data.enhed + ', ' + periodeNavn(nyPeriode, true)
       );
-      const foer = medTal.find(([p]) => p === traekAarFra(nyPeriode, 1));
+      const foer = medTal.find(([p]) => p === aaretFoer(nyPeriode));
       const overBrud = foer && data.brud && foer[0] < data.brud && nyPeriode >= data.brud;
       if (foer && foer[1] !== 0 && !overBrud) {
         const pct = Math.round((nyVaerdi / foer[1] - 1) * 1000) / 10;

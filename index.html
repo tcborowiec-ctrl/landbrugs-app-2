@@ -9,17 +9,20 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous" defer></script>
   <script src="data/korn-gaard.js" defer></script>
+  <script src="data/korn-uge.js" defer></script>
   <script src="data/korn.js" defer></script>
   <script src="data/saasaed.js" defer></script>
   <script src="data/goedning-eu.js" defer></script>
   <script src="data/goedning-dk.js" defer></script>
   <script src="data/maskiner.js" defer></script>
   <script src="data/trepart.js" defer></script>
+  <script src="data/afregning.js" defer></script>
   <script src="data/frister.js" defer></script>
   <script src="data/nyheder.js" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/graf.js" defer></script>
   <script src="js/tilbud.js" defer></script>
+  <script src="js/beregner.js" defer></script>
   <script src="js/frister.js" defer></script>
   <script src="js/nyheder.js" defer></script>
 </head>
@@ -88,13 +91,19 @@
         <img class="emne-billede" src="billeder/korn.svg" alt="">
         <div class="emne-tekst">
           <h2 tabindex="-1">Korn</h2>
-          <p class="intro">Se, hvad landmænd får for deres korn, og hvad såsæden koster.</p>
+          <p class="intro">Se, hvad landmænd får for deres korn, beregn din egen afregning, og se, hvad såsæden koster.</p>
         </div>
       </div>
       <div class="emne-indhold">
         <!-- Brugerens egne tilbud, js/tilbud.js -->
         <h3>Dine egne tilbud på korn</h3>
         <div class="tilbud" data-tilbud="korn"><p>Feltet kræver JavaScript.</p></div>
+        <!-- Satser fra data/afregning.js, js/beregner.js -->
+        <h3>Beregn din afregning</h3>
+        <div class="beregner" data-beregner><p>Beregneren kræver JavaScript.</p></div>
+        <!-- Rigtige tal fra data/korn-uge.js -->
+        <h3>Nyeste ugepriser, leveret til havn</h3>
+        <div class="graf" data-graf="kornUge"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
         <!-- Rigtige tal fra data/korn-gaard.js -->
         <h3>Det får landmanden, ab gård</h3>
         <div class="graf" data-graf="kornGaard"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
@@ -106,7 +115,7 @@
         <div class="graf" data-graf="saasaed"><p class="graf-besked">Grafen kræver JavaScript.</p></div>
         <dl class="fakta">
           <div><dt>Du kan vælge</dt><dd>Afgrøde og periode</dd></div>
-          <div><dt>Opdateres</dt><dd>Kornpriser hver måned, såsæd hvert år</dd></div>
+          <div><dt>Opdateres</dt><dd>Ugepriser hver uge, de andre kornpriser hver måned, såsæd hvert år</dd></div>
         </dl>
       </div>
     </section>

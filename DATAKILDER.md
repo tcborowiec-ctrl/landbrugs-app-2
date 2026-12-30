@@ -43,7 +43,15 @@ Undersøgt 29. december 2026 (opgave 1.1). "Testet" betyder, at vi har hentet ri
 - **Beslutning (ejeren, 29. december 2026):** Ejeren skriver selv sine tilbud i et felt på siden.
 - DLG viser børspriser (MATIF) på hvede og raps på https://www.dlg.dk/Marken/afgroeder. Det er ikke afregningspriser, og vi har ikke undersøgt, om de må gengives.
 
-### EU, ugepriser (supplement)
+### Afregningsbetingelser (opgave 4.8)
+- DLG, Høsten 2026: https://ipaper.ipapercms.dk/DLG/dlg/hoest/hoestbetingelser/
+- Lantmännen Agro 2026: https://www.lantmannenagro.dk/siteassets/media/afregningsbetingelser-2026---lantmannen-agro.pdf
+- DLF, raps 2026: https://dlf.com/Files/Files/_Websites/DLF.dk/Raps-og-proteinafgr%C3%B8der/DLF-H%C3%B8stinformation-2026.pdf
+- Læst 30. december 2026. Kun satserne er brugt, teksterne er ikke kopieret. Vores tolkninger står på siden under "Sådan er der regnet".
+
+### EU, ugepriser (opgave 4.7)
+- Vises på siden og hentes hver dag. Omregnes med Den Europæiske Centralbanks månedskurs: https://data-api.ecb.europa.eu/service/data/EXR/M.DKK.EUR.SP00.A
+- API'et giver altid omkring fem år, uanset årstallet. Scriptet beholder de uger, der falder ud. Enkelte uger findes to gange, og så bruges den nyeste.
 - API: `https://api.tech.ec.europa.eu/agrifood/api/cereal/prices?memberStateCodes=DK&years=2026` (ingen nøgle)
 - Enhed: euro pr. ton. Skal omregnes, hvis tallene vises sammen med LPRIS10.
 - Vælg ét prisled (`stageName`), fx "Rendu Port - Delivered". Bland dem ikke.

@@ -10,6 +10,7 @@ param(
   [string]$Rod = (Split-Path -Parent $PSScriptRoot),
   [string]$DstApi = 'https://api.statbank.dk/v1',
   [string]$EuApi = 'https://api.tech.ec.europa.eu/agrifood/api',
+  [string]$EcbApi = 'https://data-api.ecb.europa.eu/service/data',
   [string]$MarsApi = 'https://mars.sgav.dk/api/status',
   [string]$SgavFeed = 'https://www.sgav.dk/handlers/DynamicRss.ashx',
   [string]$RitzauFeed = 'https://via.ritzau.dk/rss/releases/latest?publisherId=',
@@ -175,6 +176,48 @@ Invoke-Trin -Dst 'Korn ab gård' {
   $k = @{ hvede = '1036'; rug = '1042'; foderbyg = '1046'; maltbyg = '1052'; raps = '1122' }
   $d = Get-DstTal 'LPRIS11' 'ENHED' '320' 'Løbende priser' $k.Values
   Update-Datafil 'data/korn-gaard.js' (Select-Varer $d.tal $k) $d.dato
+}
+
+Invoke-Trin 'Korn, ugepriser fra EU' {
+  $navne = @{ 'Feed wheat' = 'hvede'; 'Feed rye' = 'rug'; 'Feed barley' = 'foderbyg'; 'Malting barley' = 'maltbyg' }
+  # Kr. pr. euro, gennemsnit pr. måned. Mangler måneden endnu, bruges den seneste.
+  $kurs = @{}
+  foreach ($r in (Get-Svar "$EcbApi/EXR/M.DKK.EUR.SP00.A?format=csvdata&startPeriod=2021-12&detail=dataonly" | ConvertFrom-Csv)) {
+    $v = [double]::Parse($r.OBS_VALUE, $inv)
+    if ($v -lt 7.3 -or $v -gt 7.6) { throw "Eurokursen for $($r.TIME_PERIOD) er $v. Det ser forkert ud." }
+    $kurs[$r.TIME_PERIOD] = $v
+  }
+  $sidsteKurs = @($kurs.Keys | Sort-Object)[-1]
+  if (-not $sidsteKurs) { throw 'Eurokursen mangler.' }
+
+  $ud = @{}; $set = @{}
+  foreach ($id in $navne.Values) { $ud[$id] = @{} }
+  foreach ($r in (ConvertFrom-StorJson (Get-Svar "$EuApi/cereal/prices?memberStateCodes=DK&years=$($nu.Year)"))) {
+    $id = $navne[[string]$r.productName]
+    if (-not $id -or $r.stageName -ne 'Rendu Port - Delivered' -or $r.marketName -ne 'Kobenhavn') { continue }
+    if ($r.unit -ne 'TONNES' -or $r.price -notmatch "^$([char]0x20AC)(\d*),(\d\d)$") { throw "Ukendt pris: $($r.price) $($r.unit)" }
+    $euro = [double]::Parse("0$($Matches[1]).$($Matches[2])", $inv)
+    if ($euro -eq 0) { continue } # betyder, at tallet mangler
+    $uge = [datetime]::ParseExact($r.beginDate, 'dd/MM/yyyy', $inv).ToString('yyyy-MM-dd', $inv)
+    $udgivet = [datetime]::ParseExact($r.referencePeriod, 'dd/MM/yyyy', $inv)
+    if ($set["$id$uge"] -and $set["$id$uge"] -ge $udgivet) { continue } # samme uge to gange: brug den nyeste
+    $set["$id$uge"] = $udgivet
+    $md = $uge.Substring(0, 7)
+    $k = if ($kurs[$md]) { $kurs[$md] } elseif ($md -gt $sidsteKurs) { $kurs[$sidsteKurs] } else { throw "Eurokursen for $md mangler." }
+    $ud[$id][$uge] = [math]::Round($euro * $k / 10, 1)
+  }
+  # EU viser kun omkring fem år. Behold de uger, der er faldet ud.
+  $tekst = Get-Fil 'data/korn-uge.js'
+  foreach ($id in @($ud.Keys)) {
+    if (-not $ud[$id].Count) { throw "EU har ingen priser på $id." }
+    $del = [regex]::Match($tekst, "id: '$id'[\s\S]*?punkter: \[([\s\S]*?\])\s*\]").Groups[1].Value
+    foreach ($m in [regex]::Matches($del, "\['([^']+)', ([^\]]+)\]")) {
+      $p = $m.Groups[1].Value
+      if (-not $ud[$id].ContainsKey($p) -and $m.Groups[2].Value -ne 'null') { $ud[$id][$p] = [double]::Parse($m.Groups[2].Value, $inv) }
+      elseif (-not $ud[$id].ContainsKey($p)) { $ud[$id][$p] = $null }
+    }
+  }
+  Update-Datafil 'data/korn-uge.js' $ud
 }
 
 Invoke-Trin -Dst 'Såsæd' {
