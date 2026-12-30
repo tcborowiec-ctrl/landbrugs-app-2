@@ -91,6 +91,12 @@ a { color: inherit; }
   transform: translateY(-2px) rotate(45deg);
 }
 .aaben .menu-knap::after { transform: translateY(2px) rotate(-135deg); }
+/* Smalle telefoner: navn og knap skal kunne stå ved siden af hinanden */
+@media (max-width: 400px) {
+  .top { gap: .6rem; }
+  .navn { min-width: 0; font-size: 1rem; overflow-wrap: anywhere; }
+  .menu-knap { padding-inline: .8rem; gap: .5rem; font-size: .9375rem; }
+}
 
 .menu-liste {
   list-style: none;

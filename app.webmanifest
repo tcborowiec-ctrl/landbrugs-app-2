@@ -1,6 +1,6 @@
 {
-  "name": "Landbrugs app 2",
-  "short_name": "Landbrug",
+  "name": "Overdrevsgården",
+  "short_name": "Overdrevsgården",
   "description": "Priser på korn, gødning og maskiner samt tal for grøn trepart.",
   "lang": "da",
   "start_url": "./",

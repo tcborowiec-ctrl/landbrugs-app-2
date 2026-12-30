@@ -47,7 +47,7 @@
   del.addEventListener('click', async () => {
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Landbrugs app 2', text: 'Priser på korn, gødning og maskiner. Åbn linket, og læg appen på din telefon.', url: ADRESSE });
+        await navigator.share({ title: 'Overdrevsgården', text: 'Priser på korn, gødning og maskiner. Åbn linket, og læg appen på din telefon.', url: ADRESSE });
       } else {
         await navigator.clipboard.writeText(ADRESSE);
         find('besked').textContent = 'Linket er kopieret. Sæt det ind i en sms eller mail.';

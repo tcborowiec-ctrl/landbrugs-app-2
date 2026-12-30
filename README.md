@@ -1,4 +1,6 @@
-# Landbrugs app 2
+# Overdrevsgården
+
+Appen hed tidligere Landbrugs app 2. Projektet på GitHub og linket til siden har stadig det gamle navn, så links og installerede apps bliver ved med at virke.
 
 En hjemmeside, der giver hurtigt indblik i:
 
