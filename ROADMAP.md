@@ -22,6 +22,7 @@ Status: Klar, I gang, Klar til fletning, Færdig, Blokeret
 | 4.6 | Automatisk daglig opdatering | Tal og nyheder hentes hver dag, uden at nogen skal gøre noget | Færdig | Claude Code | main | `.github/workflows/daglig-opdatering.yml`. Danmarks Statistik svarer ikke fra GitHub, så korn, såsæd, dansk gødningsindeks og maskiner hentes stadig med `Opdater tal.cmd` |
 | 4.7 | EU's ugepriser på korn | Man kan se de nyeste danske ugepriser på hvede, rug, foderbyg og maltbyg med kilde og dato, og de hentes automatisk | Færdig | Claude Code | main | `data/korn-uge.js`, levering til havn i København. `js/graf.js` kan nu vise uger |
 | 4.8 | Beregner til afregning | Man kan se sin pris efter vand, tørring, kvalitet, lager og fragt hos DLG, Lantmännen Agro og DLF, med satser tjekket mod betingelserne for 2026 | Færdig | Claude Code | main | `js/beregner.js` og `data/afregning.js`. Fejl i den gamle beregner er rettet. Satserne skal gennemgås før høst 2027 |
+| 4.9 | Siden som app | Man kan installere siden på telefonen, dele den med et link og åbne den uden internet | I gang | Claude Code | main | Webapp uden appbutik |
 
 ## Idéer og fejl
 
