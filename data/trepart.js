@@ -7,7 +7,7 @@ window.LANDBRUGSDATA.trepart = {
   enhed: 'projekter',
   valgNavn: 'Hvor langt er projekterne?',
   kilde: { navn: 'MARS, Styrelsen for Grøn Arealomlægning og Vandmiljø', url: 'https://mars.sgav.dk/' },
-  hentet: '2027-01-01',
+  hentet: '2027-01-02',
   note: '1. kvartal 2027 var ikke slut, da vi hentede tallene, så tallet kan ændre sig. Ændringen på et år har vi selv regnet ud.',
   varer: [
     {

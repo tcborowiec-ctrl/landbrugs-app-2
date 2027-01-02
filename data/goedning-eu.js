@@ -6,7 +6,7 @@ window.LANDBRUGSDATA.goedningEU = {
   enhed: 'euro pr. ton gødning',
   valgNavn: 'Gødningstype',
   kilde: { navn: 'Europa-Kommissionen, Agri-food Data Portal', url: 'https://agridata.ec.europa.eu/extensions/DataPortal/fertiliser.html' },
-  hentet: '2027-01-01',
+  hentet: '2027-01-02',
   note: 'Prisen er et gennemsnit for EU, ikke en dansk pris. Den gælder et ton gødning, ikke et ton rent næringsstof. Ændringen på et år har vi selv regnet ud.',
   varer: [
     {
